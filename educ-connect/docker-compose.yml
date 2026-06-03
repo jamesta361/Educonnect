@@ -1,0 +1,53 @@
+
+
+services:
+  # 1. Base de données Géospatiale (PostgreSQL + PostGIS)
+  # Indispensable pour la fonction "écoles à proximité"
+  db-postgis:
+    image: postgis/postgis:15-3.3
+    container_name: educ_connect_db
+    restart: always
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: educ_password_2026
+      POSTGRES_DB: educ_connect_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  # 2. Interface de gestion de la base de données (Optionnel mais recommandé)
+  pgadmin:
+    image: dpage/pgadmin4
+    container_name: educ_connect_pgadmin
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@educ-connect.com
+      PGADMIN_DEFAULT_PASSWORD: admin
+    ports:
+      - "5050:80"
+    depends_on:
+      - db-postgis
+
+  # 3. Keycloak : Gestion des Utilisateurs et Sécurité (IAM)
+  # C'est ici que tu géreras les comptes Parents, Écoles et Admin
+  keycloak:
+    image: quay.io/keycloak/keycloak:24.0.0
+    container_name: educ_connect_auth
+    command: start-dev
+    environment:
+      KC_HOSTNAME: localhost
+      KC_HOSTNAME_STRICT: "false"
+      KC_HTTP_ENABLED: "true"
+      KEYCLOAK_ADMIN: admin
+      KEYCLOAK_ADMIN_PASSWORD: admin_password_2026
+      KC_DB: postgres
+      KC_DB_URL: jdbc:postgresql://db-postgis:5432/educ_connect_db
+      KC_DB_USERNAME: admin
+      KC_DB_PASSWORD: educ_password_2026
+    ports:
+      - "8080:8080"
+    depends_on:
+      - db-postgis
+
+volumes:
+  postgres_data:
