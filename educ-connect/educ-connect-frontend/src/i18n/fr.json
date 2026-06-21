@@ -46,7 +46,8 @@
     "see_school": "Voir l'établissement →",
     "active": "Actif",
     "classes": "classes",
-    "stat_schools": "Écoles",
+    "stat_schools": "Établissements",
+    "stat_regions": "Villes couvertes",
     "stat_yaounde": "À Yaoundé",
     "stat_douala": "À Douala",
     "stat_classes": "Classes au total"

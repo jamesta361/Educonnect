@@ -7,7 +7,7 @@ import './Dashboard.css';
 
 const MapView = lazy(() => import('../components/MapView'));
 
-const CITIES = ['Toutes', 'Yaoundé', 'Douala', 'Bafoussam', 'Garoua', 'Buea'];
+const CITIES = ['Toutes', 'Yaoundé', 'Douala', 'Bafoussam', 'Bamenda', 'Buea', 'Garoua', 'Maroua', 'Ngaoundéré', 'Bertoua', 'Ebolowa'];
 const VIEWS  = ['Liste', 'Carte'];
 
 function schoolType(name = '') {
@@ -81,10 +81,11 @@ const Dashboard = () => {
   }, [withDistance, city, type, search, nearbyActive, userPos]);
 
   const stats = useMemo(() => ({
-    total: schools.length,
+    total:   schools.length,
     yaounde: schools.filter(s => s.city === 'Yaoundé').length,
     douala:  schools.filter(s => s.city === 'Douala').length,
     classes: schools.reduce((sum, s) => sum + (s.classrooms?.length || 0), 0),
+    regions: new Set(schools.map(s => s.city)).size,
   }), [schools]);
 
   return (
@@ -95,8 +96,8 @@ const Dashboard = () => {
         {/* Stats */}
         <div className="stats-row">
           <div className="stat-card"><span className="stat-n">{stats.total}</span><span className="stat-l">{t('dashboard.stat_schools')}</span></div>
+          <div className="stat-card"><span className="stat-n">{stats.regions}</span><span className="stat-l">{t('dashboard.stat_regions', 'Villes couvertes')}</span></div>
           <div className="stat-card"><span className="stat-n">{stats.yaounde}</span><span className="stat-l">{t('dashboard.stat_yaounde')}</span></div>
-          <div className="stat-card"><span className="stat-n">{stats.douala}</span><span className="stat-l">{t('dashboard.stat_douala')}</span></div>
           <div className="stat-card"><span className="stat-n">{stats.classes}</span><span className="stat-l">{t('dashboard.stat_classes')}</span></div>
         </div>
 
