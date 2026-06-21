@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import api from '../api/axiosConfig';
+import Navbar from '../components/Navbar';
 import './SchoolDetails.css';
 
 const SchoolDetails = () => {
@@ -10,85 +11,134 @@ const SchoolDetails = () => {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const fetchSchoolDetails = async () => {
-      try {
-        const response = await api.get(`/schools/${id}`);
-        setSchool(response.data);
-      } catch (err) {
-        console.error("Erreur détails:", err);
-      } finally {
-        setLoading(false);
-      }
-    };
-    fetchSchoolDetails();
+    api.get(`/schools/${id}`)
+      .then(r => setSchool(r.data))
+      .catch(console.error)
+      .finally(() => setLoading(false));
   }, [id]);
 
-  if (loading) return <div className="details-loader">Chargement des informations...</div>;
-  if (!school) return <div className="details-error">Établissement introuvable.</div>;
+  if (loading) return (
+    <div className="sd-page">
+      <Navbar />
+      <div className="sd-loader">Chargement de l'établissement…</div>
+    </div>
+  );
+
+  if (!school) return (
+    <div className="sd-page">
+      <Navbar />
+      <div className="sd-error">Établissement introuvable.</div>
+    </div>
+  );
+
+  const totalSupplies = school.classrooms?.reduce((s, c) => s + (c.supplies?.length || 0), 0) ?? 0;
 
   return (
-    <div className="school-details-page">
-      {/* Bouton retour flottant */}
-      <button className="floating-back-btn" onClick={() => navigate('/dashboard')}>
-        ← Dashboard
-      </button>
+    <div className="sd-page">
+      <Navbar title={school.name} />
 
-      {/* Hero Section */}
-      <div className="hero-section">
-        <div className="hero-image-container">
-          <img src={school.imageUrl} alt={school.name} className="hero-full-img" />
-          <div className="hero-gradient"></div>
-        </div>
-        <div className="hero-content">
-          <span className="location-pill">📍 {school.city}</span>
-          <h1>{school.name}</h1>
+      {/* Hero */}
+      <div className="sd-hero">
+        {school.imageUrl
+          ? <img src={school.imageUrl} alt={school.name} className="sd-hero-img" />
+          : <div className="sd-hero-placeholder">🏫</div>
+        }
+        <div className="sd-hero-overlay" />
+        <div className="sd-hero-content">
+          <span className="sd-city-pill">📍 {school.city}</span>
+          <h1 className="sd-hero-title">{school.name}</h1>
+          <div className="sd-hero-meta">
+            <span>{school.classrooms?.length || 0} classes</span>
+            <span className="sd-dot">·</span>
+            <span>{totalSupplies} fournitures référencées</span>
+          </div>
         </div>
       </div>
 
-      <div className="content-wrapper">
-        <div className="main-info-grid">
-          
-          {/* Colonne Gauche : Biographie */}
-          <section className="info-card bio-card">
-            <h2 className="section-title">À propos</h2>
-            <p className="bio-content">
-              {school.biography || "Bienvenue au " + school.name + ". Cet établissement s'engage à fournir une éducation de qualité et un environnement d'apprentissage stimulant pour tous ses élèves."}
-            </p>
-          </section>
+      {/* Contenu */}
+      <div className="sd-body">
+        <div className="sd-grid">
 
-          {/* Colonne Droite : Statistiques rapides */}
-          <aside className="stats-sidebar">
-            <div className="stat-box">
-              <span className="stat-number">{school.classrooms?.length || 0}</span>
-              <span className="stat-label">Classes</span>
+          {/* Colonne principale */}
+          <div className="sd-main">
+            {/* À propos */}
+            <section className="sd-card">
+              <h2 className="sd-section-title">À propos</h2>
+              <p className="sd-bio">
+                {school.biography ||
+                  `Bienvenue au ${school.name}, un établissement scolaire de référence à ${school.city}. Cet établissement s'engage à offrir une éducation de qualité dans un environnement propice à l'apprentissage et au développement personnel de chaque élève.`}
+              </p>
+            </section>
+
+            {/* Localisation */}
+            <section className="sd-card">
+              <h2 className="sd-section-title">Localisation</h2>
+              <div className="sd-map-placeholder">
+                <div className="sd-map-icon">📍</div>
+                <div>
+                  <div className="sd-map-name">{school.name}</div>
+                  <div className="sd-map-city">{school.city}, Cameroun</div>
+                </div>
+              </div>
+            </section>
+
+            {/* Classes */}
+            <section className="sd-card">
+              <h2 className="sd-section-title">
+                Salles de classe
+                <span className="sd-badge">{school.classrooms?.length || 0}</span>
+              </h2>
+
+              {school.classrooms && school.classrooms.length > 0 ? (
+                <div className="sd-class-list">
+                  {school.classrooms.map((cls, idx) => (
+                    <div key={cls.id} className="sd-class-item">
+                      <div className="sd-class-num">{idx + 1}</div>
+                      <div className="sd-class-info">
+                        <span className="sd-class-name">{cls.name}</span>
+                        <span className="sd-class-supplies">
+                          {cls.supplies?.length || 0} fourniture{(cls.supplies?.length || 0) !== 1 ? 's' : ''}
+                        </span>
+                      </div>
+                      <button
+                        className="sd-explore-btn"
+                        onClick={() => navigate(`/classroom/${cls.id}`)}
+                      >
+                        Explorer →
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <p className="sd-empty">Aucune classe enregistrée pour cet établissement.</p>
+              )}
+            </section>
+          </div>
+
+          {/* Sidebar stats */}
+          <aside className="sd-sidebar">
+            <div className="sd-stat-card">
+              <div className="sd-stat-icon">📚</div>
+              <span className="sd-stat-num">{school.classrooms?.length || 0}</span>
+              <span className="sd-stat-label">Classes</span>
             </div>
-            <div className="stat-box">
-              <span className="stat-number">24/7</span>
-              <span className="stat-label">Accès Portail</span>
+            <div className="sd-stat-card">
+              <div className="sd-stat-icon">📋</div>
+              <span className="sd-stat-num">{totalSupplies}</span>
+              <span className="sd-stat-label">Fournitures</span>
+            </div>
+            <div className="sd-stat-card">
+              <div className="sd-stat-icon">📍</div>
+              <span className="sd-stat-num" style={{ fontSize: '1rem' }}>{school.city}</span>
+              <span className="sd-stat-label">Ville</span>
+            </div>
+            <div className="sd-stat-card">
+              <div className="sd-stat-icon">✅</div>
+              <span className="sd-stat-num" style={{ fontSize: '1rem', color: 'var(--secondary)' }}>Actif</span>
+              <span className="sd-stat-label">Statut</span>
             </div>
           </aside>
         </div>
-
-        {/* Section Salles de classe */}
-        <section className="classrooms-section">
-          <h2 className="section-title">Salles de classe</h2>
-          <div className="classrooms-list">
-            {school.classrooms && school.classrooms.length > 0 ? (
-              school.classrooms.map((cls) => (
-                <div key={cls.id} className="modern-class-item">
-                  <div className="class-icon-wrapper">📖</div>
-                  <div className="class-details">
-                    <h3>{cls.name}</h3>
-                    <p>{cls.supplies?.length || 0} Fournitures listées</p>
-                  </div>
-                  <button className="enter-class-btn">Explorer →</button>
-                </div>
-              ))
-            ) : (
-              <p className="empty-msg">Aucune classe n'est encore enregistrée pour cet établissement.</p>
-            )}
-          </div>
-        </section>
       </div>
     </div>
   );

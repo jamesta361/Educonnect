@@ -1,8 +1,6 @@
-
-
 services:
-  # 1. Base de données Géospatiale (PostgreSQL + PostGIS)
-  # Indispensable pour la fonction "écoles à proximité"
+  # 1. Base de données Géospatiale principale (PostgreSQL + PostGIS)
+  # Utilisée par Keycloak (IAM)
   db-postgis:
     image: postgis/postgis:15-3.3
     container_name: educ_connect_db
@@ -16,7 +14,22 @@ services:
     volumes:
       - postgres_data:/var/lib/postgresql/data
 
-  # 2. Interface de gestion de la base de données (Optionnel mais recommandé)
+  # 2. Base de données du school-service (PostGIS pour la géolocalisation)
+  # Correspond EXACTEMENT à ce qu'attend application.properties (port 5433)
+  db-school:
+    image: postgis/postgis:15-3.3
+    container_name: school_service_db
+    restart: always
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: password123
+      POSTGRES_DB: school_db
+    ports:
+      - "5433:5432"
+    volumes:
+      - school_data:/var/lib/postgresql/data
+
+  # 3. Interface pgAdmin (optionnel)
   pgadmin:
     image: dpage/pgadmin4
     container_name: educ_connect_pgadmin
@@ -27,9 +40,9 @@ services:
       - "5050:80"
     depends_on:
       - db-postgis
+      - db-school
 
-  # 3. Keycloak : Gestion des Utilisateurs et Sécurité (IAM)
-  # C'est ici que tu géreras les comptes Parents, Écoles et Admin
+  # 4. Keycloak (IAM) — utilise db-postgis
   keycloak:
     image: quay.io/keycloak/keycloak:24.0.0
     container_name: educ_connect_auth
@@ -51,3 +64,4 @@ services:
 
 volumes:
   postgres_data:
+  school_data:
