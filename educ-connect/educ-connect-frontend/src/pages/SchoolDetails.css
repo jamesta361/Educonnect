@@ -54,6 +54,25 @@
 
 .sd-bio { font-size: 0.92rem; line-height: 1.8; color: var(--text-2); }
 
+.sd-minimap { border-radius: 12px; overflow: hidden; }
+.sd-map-loading { display: flex; align-items: center; justify-content: center; height: 200px; color: var(--text-2); font-size: 0.9rem; }
+
+.sd-enroll-btn {
+  width: 100%;
+  background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  padding: 0.9rem 1rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: opacity 0.2s, transform 0.1s;
+  letter-spacing: 0.01em;
+  margin-top: 0.5rem;
+}
+.sd-enroll-btn:hover { opacity: 0.9; transform: translateY(-1px); }
+
 /* Map placeholder */
 .sd-map-placeholder {
   display: flex; align-items: center; gap: 1rem;

@@ -14,9 +14,19 @@ public class Order {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    private String userEmail;
     private BigDecimal totalPrice;
+    private String status = "PENDING";
+    private String paymentReference;
+
+    @Column(updatable = false)
     private LocalDateTime orderDate = LocalDateTime.now();
 
-    @ManyToMany
+    @ManyToMany(fetch = FetchType.EAGER)
+    @JoinTable(
+        name = "order_supplies",
+        joinColumns = @JoinColumn(name = "order_id"),
+        inverseJoinColumns = @JoinColumn(name = "supply_id")
+    )
     private List<Supply> supplies;
 }

@@ -1,0 +1,67 @@
+.prf-page { min-height: 100vh; background: var(--bg); }
+.prf-body { max-width: 580px; margin: 2rem auto 4rem; padding: 0 1.5rem; display: flex; flex-direction: column; gap: 1.25rem; }
+
+.prf-header { display: flex; }
+.prf-back {
+  background: none; border: 1.5px solid var(--border); color: var(--text-2);
+  padding: 0.4rem 0.9rem; border-radius: 8px; font-size: 0.82rem; font-weight: 600;
+  cursor: pointer; font-family: inherit; transition: all .15s;
+}
+.prf-back:hover { border-color: var(--primary); color: var(--primary); }
+
+/* Carte avatar */
+.prf-card-top {
+  background: linear-gradient(135deg, var(--primary), #7c3aed);
+  border-radius: 16px; padding: 1.75rem 2rem;
+  display: flex; align-items: center; gap: 1.5rem; color: #fff;
+}
+.prf-avatar {
+  width: 72px; height: 72px; border-radius: 50%;
+  background: rgba(255,255,255,.2); border: 3px solid rgba(255,255,255,.4);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 2rem; font-weight: 800; flex-shrink: 0;
+}
+.prf-name  { font-size: 1.4rem; font-weight: 800; margin: 0 0 0.2rem; }
+.prf-email { font-size: 0.85rem; opacity: .8; margin: 0 0 0.6rem; }
+.prf-role-badge {
+  display: inline-block; background: rgba(255,255,255,.2); border-radius: 999px;
+  padding: 0.2rem 0.7rem; font-size: 0.75rem; font-weight: 700;
+}
+.prf-role-badge.admin { background: rgba(16,185,129,.3); }
+
+/* Tabs */
+.prf-tabs { display: flex; gap: 0.5rem; }
+.prf-tab {
+  padding: 0.55rem 1.1rem; border-radius: 8px; border: 1.5px solid var(--border);
+  background: #fff; font-size: 0.85rem; font-weight: 600; color: var(--text-2);
+  cursor: pointer; font-family: inherit; transition: all .15s;
+}
+.prf-tab.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+.prf-tab:hover:not(.active) { border-color: var(--primary); color: var(--primary); }
+
+/* Formulaire */
+.prf-section {
+  background: #fff; border-radius: var(--radius);
+  box-shadow: var(--shadow); border: 1px solid var(--border);
+  padding: 1.75rem;
+}
+.prf-form { display: flex; flex-direction: column; gap: 1.1rem; }
+.prf-field { display: flex; flex-direction: column; gap: 0.35rem; }
+.prf-field label { font-size: 0.82rem; font-weight: 600; color: var(--text-2); }
+.prf-field input {
+  padding: 0.65rem 0.9rem; border: 1.5px solid var(--border);
+  border-radius: 9px; font-size: 0.9rem; font-family: inherit;
+  color: var(--text); outline: none; transition: border-color .15s;
+}
+.prf-field input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(79,70,229,.1); }
+.prf-field input.disabled { background: var(--bg); color: var(--text-3); cursor: not-allowed; }
+.prf-field small { font-size: 0.72rem; color: var(--text-3); }
+
+.prf-btn {
+  background: var(--primary); color: #fff; border: none;
+  padding: 0.8rem; border-radius: 10px; font-size: 0.95rem;
+  font-weight: 700; cursor: pointer; font-family: inherit; transition: all .15s;
+  margin-top: 0.25rem;
+}
+.prf-btn:hover:not(:disabled) { background: #4338ca; transform: translateY(-1px); }
+.prf-btn:disabled { opacity: .65; cursor: default; }

@@ -1,21 +1,68 @@
 package com.educconnect.school_service.controllers;
 
 import com.educconnect.school_service.entities.Order;
+import com.educconnect.school_service.entities.Supply;
 import com.educconnect.school_service.repositories.OrderRepository;
-import org.springframework.beans.factory.annotation.Autowired;
+import com.educconnect.school_service.repositories.SupplyRepository;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+
+import java.math.BigDecimal;
+import java.time.LocalDateTime;
+import java.util.List;
+import java.util.Map;
 
 @RestController
 @RequestMapping("/api/orders")
 public class OrderController {
 
-    @Autowired
-    private OrderRepository orderRepository;
+    private final OrderRepository orderRepository;
+    private final SupplyRepository supplyRepository;
+
+    public OrderController(OrderRepository orderRepository, SupplyRepository supplyRepository) {
+        this.orderRepository = orderRepository;
+        this.supplyRepository = supplyRepository;
+    }
 
     @PostMapping
-    public Order createOrder(@RequestBody Order order) {
-        // Ici, tu pourrais ajouter la logique pour calculer le total
-        // basé sur les IDs des fournitures reçus
-        return orderRepository.save(order);
+    public ResponseEntity<?> createOrder(@RequestBody OrderRequest req) {
+        List<Supply> supplies = supplyRepository.findAllById(req.supplyIds());
+
+        BigDecimal total = supplies.stream()
+            .map(Supply::getPrice)
+            .filter(p -> p != null)
+            .reduce(BigDecimal.ZERO, BigDecimal::add);
+
+        Order order = new Order();
+        order.setUserEmail(req.userEmail());
+        order.setSupplies(supplies);
+        order.setTotalPrice(total);
+        order.setOrderDate(LocalDateTime.now());
+        order.setStatus("PENDING");
+        if (req.paymentReference() != null) order.setPaymentReference(req.paymentReference());
+
+        Order saved = orderRepository.save(order);
+
+        return ResponseEntity.ok(Map.of(
+            "id", saved.getId(),
+            "userEmail", saved.getUserEmail(),
+            "totalPrice", saved.getTotalPrice(),
+            "itemCount", supplies.size(),
+            "status", saved.getStatus(),
+            "orderDate", saved.getOrderDate().toString(),
+            "message", "Commande enregistrée avec succès"
+        ));
     }
+
+    @GetMapping
+    public ResponseEntity<List<Order>> getAllOrders() {
+        return ResponseEntity.ok(orderRepository.findAll());
+    }
+
+    @GetMapping("/user/{email}")
+    public ResponseEntity<List<Order>> getOrdersByUser(@PathVariable String email) {
+        return ResponseEntity.ok(orderRepository.findByUserEmail(email));
+    }
+
+    record OrderRequest(String userEmail, List<Long> supplyIds, BigDecimal totalAmount, String paymentReference) {}
 }

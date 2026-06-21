@@ -2,6 +2,7 @@ package com.educconnect.school_service.controllers;
 
 import com.educconnect.school_service.entities.User;
 import com.educconnect.school_service.repositories.UserRepository;
+import com.educconnect.school_service.security.JwtUtil;
 import com.educconnect.school_service.services.EmailVerificationService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -14,7 +15,6 @@ import java.util.Map;
 
 @RestController
 @RequestMapping("/api/auth")
-@CrossOrigin(origins = "http://localhost:5173")
 public class AuthController {
 
     @Autowired
@@ -25,6 +25,9 @@ public class AuthController {
 
     @Autowired
     private PasswordEncoder passwordEncoder;
+
+    @Autowired
+    private JwtUtil jwtUtil;
 
     // --- Étape 1 : Initialisation de l'inscription & Envoi de l'OTP ---
     @PostMapping("/register/init")
@@ -93,9 +96,48 @@ public class AuthController {
 
         User savedUser = userRepository.save(user);
 
+        String token = jwtUtil.generateToken(savedUser.getEmail(), savedUser.getRole());
         Map<String, String> response = new HashMap<>();
-        response.put("message", "Inscription validée avec succès pour " + savedUser.getEmail());
+        response.put("message", "Inscription validée avec succès");
+        response.put("token", token);
+        response.put("role", savedUser.getRole());
+        response.put("email", savedUser.getEmail());
+        response.put("nom", savedUser.getNom());
         return ResponseEntity.ok(response);
+    }
+
+    // --- Mise à jour du profil ---
+    @PutMapping("/profile")
+    public ResponseEntity<?> updateProfile(@RequestBody Map<String, String> request) {
+        String email = request.get("email");
+        String nom   = request.get("nom");
+        User user = userRepository.findByEmail(email);
+        if (user == null) return ResponseEntity.notFound().build();
+        user.setNom(nom);
+        userRepository.save(user);
+        Map<String, String> resp = new HashMap<>();
+        resp.put("message", "Profil mis à jour");
+        resp.put("nom", nom);
+        return ResponseEntity.ok(resp);
+    }
+
+    // --- Changement de mot de passe ---
+    @PutMapping("/change-password")
+    public ResponseEntity<?> changePassword(@RequestBody Map<String, String> request) {
+        String email       = request.get("email");
+        String currentPw   = request.get("currentPassword");
+        String newPw       = request.get("newPassword");
+        User user = userRepository.findByEmail(email);
+        if (user == null || !passwordEncoder.matches(currentPw, user.getPassword())) {
+            Map<String, String> err = new HashMap<>();
+            err.put("message", "Mot de passe actuel incorrect.");
+            return ResponseEntity.badRequest().body(err);
+        }
+        user.setPassword(passwordEncoder.encode(newPw));
+        userRepository.save(user);
+        Map<String, String> resp = new HashMap<>();
+        resp.put("message", "Mot de passe modifié avec succès");
+        return ResponseEntity.ok(resp);
     }
 
     // --- Inscription directe (conservée pour compatibilité) ---
@@ -119,7 +161,9 @@ public class AuthController {
         User user = userRepository.findByEmail(loginRequest.getEmail());
 
         if (user != null && passwordEncoder.matches(loginRequest.getPassword(), user.getPassword())) {
+            String token = jwtUtil.generateToken(user.getEmail(), user.getRole());
             Map<String, String> response = new HashMap<>();
+            response.put("token", token);
             response.put("role", user.getRole());
             response.put("email", user.getEmail());
             response.put("nom", user.getNom());

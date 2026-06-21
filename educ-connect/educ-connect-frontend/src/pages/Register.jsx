@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import api from '../api/axiosConfig';
 import Logo from '../components/Logo';
 import './Login.css';
@@ -11,6 +12,7 @@ const Register = () => {
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
+  const { t } = useTranslation();
 
   const handleChange = e => setFormData({ ...formData, [e.target.name]: e.target.value });
 
@@ -31,9 +33,13 @@ const Register = () => {
     setError('');
     setLoading(true);
     try {
-      await api.post('/auth/register/verify', { ...formData, otp, role: 'USER' });
-      alert('Inscription réussie ! Vous pouvez vous connecter.');
-      navigate('/');
+      const res = await api.post('/auth/register/verify', { ...formData, otp, role: 'USER' });
+      const { token, role, email, nom } = res.data;
+      localStorage.setItem('accessToken', token);
+      localStorage.setItem('userRole', role);
+      localStorage.setItem('userEmail', email);
+      localStorage.setItem('userName', nom);
+      navigate(role === 'ADMIN' ? '/admin' : '/dashboard');
     } catch (err) {
       setError(err.response?.data?.message || 'Code incorrect ou expiré.');
     } finally { setLoading(false); }
@@ -64,8 +70,8 @@ const Register = () => {
       <main className="auth-form-panel">
         <div className="auth-card">
           <div className="auth-card-header">
-            <h2>{step === 1 ? 'Créer un compte' : 'Vérifier votre email'}</h2>
-            <p>{step === 1 ? 'Renseignez vos informations pour commencer' : `Code envoyé à ${formData.email}`}</p>
+            <h2>{step === 1 ? t('auth.register_title') : t('auth.verify_title')}</h2>
+            <p>{step === 1 ? t('auth.register_sub') : `Code envoyé à ${formData.email}`}</p>
           </div>
 
           {/* Indicateur d'étapes */}
@@ -80,24 +86,24 @@ const Register = () => {
           {step === 1 ? (
             <form onSubmit={handleInit} className="auth-form">
               <div className="field">
-                <label>Nom complet</label>
+                <label>{t('auth.fullname')}</label>
                 <input type="text" name="nom" placeholder="Jean Dupont" required onChange={handleChange} />
               </div>
               <div className="field">
-                <label>Adresse email</label>
+                <label>{t('auth.email')}</label>
                 <input type="email" name="email" placeholder="vous@exemple.com" required onChange={handleChange} />
               </div>
               <div className="field">
-                <label>Numéro de téléphone</label>
+                <label>{t('auth.phone')}</label>
                 <input type="tel" name="telephone" placeholder="6XXXXXXXX" required pattern="[0-9]{9}" onChange={handleChange} />
                 <small style={{ fontSize: '0.72rem', color: 'var(--text-3)' }}>9 chiffres sans espaces ni indicatif</small>
               </div>
               <div className="field">
-                <label>Mot de passe</label>
+                <label>{t('auth.password')}</label>
                 <input type="password" name="password" placeholder="••••••••" required minLength={6} onChange={handleChange} />
               </div>
               <button type="submit" className="auth-btn" disabled={loading}>
-                {loading ? <span className="btn-spinner" /> : 'Recevoir le code de vérification →'}
+                {loading ? <span className="btn-spinner" /> : t('auth.send_otp')}
               </button>
             </form>
           ) : (
@@ -106,19 +112,19 @@ const Register = () => {
                 Un code à 6 chiffres a été envoyé à <strong>{formData.email}</strong>. Entrez-le ci-dessous pour finaliser votre inscription.
               </p>
               <div className="field otp-input">
-                <label>Code de vérification</label>
+                <label>{t('auth.otp_label')}</label>
                 <input type="text" inputMode="numeric" maxLength={6} placeholder="000000" required onChange={e => setOtp(e.target.value)} />
               </div>
               <button type="submit" className="auth-btn" disabled={loading}>
-                {loading ? <span className="btn-spinner" /> : "Confirmer l'inscription"}
+                {loading ? <span className="btn-spinner" /> : t('auth.confirm_btn')}
               </button>
               <button type="button" className="btn-ghost" onClick={() => { setStep(1); setError(''); }}>
-                ← Modifier mes informations
+                {t('auth.back_info')}
               </button>
             </form>
           )}
 
-          <p className="auth-switch">Déjà un compte ? <a href="/">Se connecter</a></p>
+          <p className="auth-switch">{t('auth.already_account')} <a href="/login">{t('auth.login_btn')}</a></p>
         </div>
       </main>
     </div>

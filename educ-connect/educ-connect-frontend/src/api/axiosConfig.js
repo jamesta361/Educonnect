@@ -1,9 +1,24 @@
 import axios from 'axios';
 
-const api = axios.create({
-  // AVANT : baseURL: 'http://localhost:8081/api'
-  // MAINTENANT : 
-  baseURL: '/api' 
+const api = axios.create({ baseURL: '/api' });
+
+// Injecte le JWT dans chaque requête
+api.interceptors.request.use(config => {
+  const token = localStorage.getItem('accessToken');
+  if (token) config.headers.Authorization = `Bearer ${token}`;
+  return config;
 });
+
+// 401 → déconnexion automatique
+api.interceptors.response.use(
+  res => res,
+  err => {
+    if (err.response?.status === 401) {
+      localStorage.clear();
+      window.location.href = '/login';
+    }
+    return Promise.reject(err);
+  }
+);
 
 export default api;

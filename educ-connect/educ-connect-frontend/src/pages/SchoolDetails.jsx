@@ -1,12 +1,16 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, lazy, Suspense } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import api from '../api/axiosConfig';
 import Navbar from '../components/Navbar';
 import './SchoolDetails.css';
 
+const MapView = lazy(() => import('../components/MapView'));
+
 const SchoolDetails = () => {
   const { id } = useParams();
   const navigate = useNavigate();
+  const { t } = useTranslation();
   const [school, setSchool] = useState(null);
   const [loading, setLoading] = useState(true);
 
@@ -18,20 +22,15 @@ const SchoolDetails = () => {
   }, [id]);
 
   if (loading) return (
-    <div className="sd-page">
-      <Navbar />
-      <div className="sd-loader">Chargement de l'établissement…</div>
-    </div>
+    <div className="sd-page"><Navbar /><div className="sd-loader">Chargement de l'établissement…</div></div>
   );
-
   if (!school) return (
-    <div className="sd-page">
-      <Navbar />
-      <div className="sd-error">Établissement introuvable.</div>
-    </div>
+    <div className="sd-page"><Navbar /><div className="sd-error">Établissement introuvable.</div></div>
   );
 
   const totalSupplies = school.classrooms?.reduce((s, c) => s + (c.supplies?.length || 0), 0) ?? 0;
+
+  const schoolOnMap = school.longitude && school.latitude ? [school] : [];
 
   return (
     <div className="sd-page">
@@ -63,32 +62,39 @@ const SchoolDetails = () => {
           <div className="sd-main">
             {/* À propos */}
             <section className="sd-card">
-              <h2 className="sd-section-title">À propos</h2>
+              <h2 className="sd-section-title">{t('school.about')}</h2>
               <p className="sd-bio">
                 {school.biography ||
-                  `Bienvenue au ${school.name}, un établissement scolaire de référence à ${school.city}. Cet établissement s'engage à offrir une éducation de qualité dans un environnement propice à l'apprentissage et au développement personnel de chaque élève.`}
+                  `Bienvenue au ${school.name}, un établissement scolaire de référence à ${school.city}.`}
               </p>
             </section>
 
-            {/* Localisation */}
+            {/* Localisation avec mini-carte */}
             <section className="sd-card">
-              <h2 className="sd-section-title">Localisation</h2>
-              <div className="sd-map-placeholder">
-                <div className="sd-map-icon">📍</div>
-                <div>
-                  <div className="sd-map-name">{school.name}</div>
-                  <div className="sd-map-city">{school.city}, Cameroun</div>
+              <h2 className="sd-section-title">{t('school.location')}</h2>
+              {schoolOnMap.length > 0 ? (
+                <Suspense fallback={<div className="sd-map-loading">Chargement de la carte…</div>}>
+                  <div className="sd-minimap">
+                    <MapView schools={schoolOnMap} zoom={14} height="260px" />
+                  </div>
+                </Suspense>
+              ) : (
+                <div className="sd-map-placeholder">
+                  <div className="sd-map-icon">📍</div>
+                  <div>
+                    <div className="sd-map-name">{school.name}</div>
+                    <div className="sd-map-city">{school.city}, Cameroun</div>
+                  </div>
                 </div>
-              </div>
+              )}
             </section>
 
             {/* Classes */}
             <section className="sd-card">
               <h2 className="sd-section-title">
-                Salles de classe
+                {t('school.classrooms')}
                 <span className="sd-badge">{school.classrooms?.length || 0}</span>
               </h2>
-
               {school.classrooms && school.classrooms.length > 0 ? (
                 <div className="sd-class-list">
                   {school.classrooms.map((cls, idx) => (
@@ -97,20 +103,17 @@ const SchoolDetails = () => {
                       <div className="sd-class-info">
                         <span className="sd-class-name">{cls.name}</span>
                         <span className="sd-class-supplies">
-                          {cls.supplies?.length || 0} fourniture{(cls.supplies?.length || 0) !== 1 ? 's' : ''}
+                          {cls.supplies?.length || 0} {t('dashboard.classes')}
                         </span>
                       </div>
-                      <button
-                        className="sd-explore-btn"
-                        onClick={() => navigate(`/classroom/${cls.id}`)}
-                      >
-                        Explorer →
+                      <button className="sd-explore-btn" onClick={() => navigate(`/classroom/${cls.id}`)}>
+                        {t('school.explore')}
                       </button>
                     </div>
                   ))}
                 </div>
               ) : (
-                <p className="sd-empty">Aucune classe enregistrée pour cet établissement.</p>
+                <p className="sd-empty">{t('school.no_classes')}</p>
               )}
             </section>
           </div>
@@ -120,23 +123,31 @@ const SchoolDetails = () => {
             <div className="sd-stat-card">
               <div className="sd-stat-icon">📚</div>
               <span className="sd-stat-num">{school.classrooms?.length || 0}</span>
-              <span className="sd-stat-label">Classes</span>
+              <span className="sd-stat-label">{t('school.stat_classes')}</span>
             </div>
             <div className="sd-stat-card">
               <div className="sd-stat-icon">📋</div>
               <span className="sd-stat-num">{totalSupplies}</span>
-              <span className="sd-stat-label">Fournitures</span>
+              <span className="sd-stat-label">{t('school.stat_supplies')}</span>
             </div>
             <div className="sd-stat-card">
               <div className="sd-stat-icon">📍</div>
               <span className="sd-stat-num" style={{ fontSize: '1rem' }}>{school.city}</span>
-              <span className="sd-stat-label">Ville</span>
+              <span className="sd-stat-label">{t('school.stat_city')}</span>
             </div>
             <div className="sd-stat-card">
               <div className="sd-stat-icon">✅</div>
-              <span className="sd-stat-num" style={{ fontSize: '1rem', color: 'var(--secondary)' }}>Actif</span>
-              <span className="sd-stat-label">Statut</span>
+              <span className="sd-stat-num" style={{ fontSize: '1rem', color: 'var(--secondary)' }}>{t('school.stat_active')}</span>
+              <span className="sd-stat-label">{t('school.stat_status')}</span>
             </div>
+
+            {/* Bouton inscription */}
+            <button
+              className="sd-enroll-btn"
+              onClick={() => navigate(`/enrollment/${school.id}/${encodeURIComponent(school.name)}`)}
+            >
+              🎓 {t('enrollment.cta', "S'inscrire dans cet établissement")}
+            </button>
           </aside>
         </div>
       </div>

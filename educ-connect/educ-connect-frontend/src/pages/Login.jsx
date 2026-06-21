@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import api from '../api/axiosConfig';
 import Logo from '../components/Logo';
 import './Login.css';
@@ -10,6 +11,7 @@ const Login = () => {
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
+  const { t } = useTranslation();
 
   const handleLogin = async (e) => {
     e.preventDefault();
@@ -17,7 +19,8 @@ const Login = () => {
     setLoading(true);
     try {
       const res = await api.post('/auth/login', { email, password });
-      const { role, email: userEmail, nom } = res.data;
+      const { token, role, email: userEmail, nom } = res.data;
+      localStorage.setItem('accessToken', token);
       localStorage.setItem('userRole', role);
       localStorage.setItem('userEmail', userEmail);
       localStorage.setItem('userName', nom || userEmail);
@@ -58,28 +61,28 @@ const Login = () => {
       <main className="auth-form-panel">
         <div className="auth-card">
           <div className="auth-card-header">
-            <h2>Bon retour 👋</h2>
-            <p>Connectez-vous à votre espace EducConnect</p>
+            <h2>{t('auth.login_title')} 👋</h2>
+            <p>{t('auth.login_sub')}</p>
           </div>
 
           {error && <div className="auth-error">{error}</div>}
 
           <form onSubmit={handleLogin} className="auth-form">
             <div className="field">
-              <label>Adresse email</label>
+              <label>{t('auth.email')}</label>
               <input type="email" placeholder="vous@exemple.com" required onChange={e => setEmail(e.target.value)} />
             </div>
             <div className="field">
-              <label>Mot de passe</label>
+              <label>{t('auth.password')}</label>
               <input type="password" placeholder="••••••••" required onChange={e => setPassword(e.target.value)} />
             </div>
             <button type="submit" className="auth-btn" disabled={loading}>
-              {loading ? <span className="btn-spinner" /> : 'Se connecter'}
+              {loading ? <span className="btn-spinner" /> : t('auth.login_btn')}
             </button>
           </form>
 
           <p className="auth-switch">
-            Pas encore de compte ? <a href="/register">Créer un compte</a>
+            {t('auth.no_account')} <a href="/register">{t('auth.register_title')}</a>
           </p>
         </div>
       </main>

@@ -202,6 +202,86 @@ public class DataSeeder implements ApplicationRunner {
             new String[]{"Grade 12 (IB)", suppliesAnglo("upperSixth")}
         ));
 
+        /* ── BAFOUSSAM ── */
+
+        School cbs = addSchool(
+            "Collège de la Retraite de Bafoussam",
+            "Bafoussam",
+            "Établissement catholique de référence dans la région de l'Ouest, situé au cœur de Bafoussam. " +
+            "Il forme depuis plusieurs décennies des élèves rigoureux et ouverts, dans la tradition des Frères " +
+            "de l'Instruction Chrétienne, avec un accent particulier sur les sciences et les humanités.",
+            "https://images.unsplash.com/photo-1509062522246-3755977927d7?w=800&q=80",
+            10.4162, 5.4737
+        );
+        addClassrooms(cbs, List.of(
+            new String[]{"6ème",  suppliesFrancophone("sixieme")},
+            new String[]{"5ème",  suppliesFrancophone("cinquieme")},
+            new String[]{"4ème",  suppliesFrancophone("quatrieme")},
+            new String[]{"3ème",  suppliesFrancophone("troisieme")},
+            new String[]{"2nde",  suppliesFrancophone("seconde")},
+            new String[]{"Tle C", suppliesFrancophone("terminale")}
+        ));
+
+        School gbhs = addSchool(
+            "Government Bilingual High School Bafoussam",
+            "Bafoussam",
+            "Principal établissement public bilingue de la région de l'Ouest, le GBHS Bafoussam accueille " +
+            "des élèves des deux sous-systèmes éducatifs camerounais. Il est réputé pour ses performances " +
+            "au BEPC, au GCE et au BAC, et dispose d'un vaste campus avec des laboratoires modernes.",
+            "https://images.unsplash.com/photo-1568792923760-d70635a89fdc?w=800&q=80",
+            10.4201, 5.4800
+        );
+        addClassrooms(gbhs, List.of(
+            new String[]{"Form 1",  suppliesAnglo("form1")},
+            new String[]{"Form 2",  suppliesAnglo("form2")},
+            new String[]{"Form 3",  suppliesAnglo("form3")},
+            new String[]{"Form 5",  suppliesAnglo("form5")},
+            new String[]{"6ème",    suppliesFrancophone("sixieme")},
+            new String[]{"3ème",    suppliesFrancophone("troisieme")},
+            new String[]{"Tle D",   suppliesFrancophone("terminale")}
+        ));
+
+        /* ── GAROUA ── */
+
+        School lgl2 = addSchool(
+            "Lycée de Garoua",
+            "Garoua",
+            "Premier lycée public de la capitale régionale du Nord, le Lycée de Garoua joue un rôle central " +
+            "dans l'accès à l'éducation secondaire dans la région. Il accueille des milliers d'élèves de " +
+            "toutes les communautés du Grand Nord et constitue un pilier de l'éducation dans le Septentrion.",
+            "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=800&q=80",
+            13.3951, 9.3015
+        );
+        addClassrooms(lgl2, List.of(
+            new String[]{"6ème A",  suppliesFrancophone("sixieme")},
+            new String[]{"6ème B",  suppliesFrancophone("sixieme")},
+            new String[]{"5ème",    suppliesFrancophone("cinquieme")},
+            new String[]{"4ème",    suppliesFrancophone("quatrieme")},
+            new String[]{"3ème",    suppliesFrancophone("troisieme")},
+            new String[]{"Tle C",   suppliesFrancophone("terminale")}
+        ));
+
+        /* ── BUEAannée ── */
+
+        School buea = addSchool(
+            "Government High School Buea",
+            "Buea",
+            "Situé au pied du Mont Cameroun dans la région du Sud-Ouest, Government High School Buea est " +
+            "l'un des établissements secondaires les plus anciens et les plus respectés du système anglophone. " +
+            "Il est connu pour ses excellents résultats au GCE O/L et A/L et ses nombreux anciens élèves devenus cadres.",
+            "https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=800&q=80",
+            9.2310, 4.1537
+        );
+        addClassrooms(buea, List.of(
+            new String[]{"Form 1",       suppliesAnglo("form1")},
+            new String[]{"Form 2",       suppliesAnglo("form2")},
+            new String[]{"Form 3",       suppliesAnglo("form3")},
+            new String[]{"Form 4",       suppliesAnglo("form3")},
+            new String[]{"Form 5",       suppliesAnglo("form5")},
+            new String[]{"Lower Sixth",  suppliesAnglo("lowerSixth")},
+            new String[]{"Upper Sixth",  suppliesAnglo("upperSixth")}
+        ));
+
         System.out.println("✅ DataSeeder : " + schoolRepo.count() + " établissements camerounais chargés avec succès !");
     }
 

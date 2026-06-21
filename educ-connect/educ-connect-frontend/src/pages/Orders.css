@@ -1,0 +1,112 @@
+.ord-page { min-height: 100vh; background: var(--bg); display: flex; flex-direction: column; }
+
+.ord-body { max-width: 860px; margin: 2rem auto 4rem; width: 100%; padding: 0 1.5rem; display: flex; flex-direction: column; gap: 1.75rem; }
+
+.ord-header { display: flex; align-items: flex-start; gap: 1.25rem; flex-wrap: wrap; }
+.ord-back {
+  background: none; border: 1.5px solid var(--border); color: var(--text-2);
+  padding: 0.4rem 0.9rem; border-radius: 8px; font-size: 0.82rem; font-weight: 600;
+  cursor: pointer; font-family: inherit; transition: all .15s; white-space: nowrap; margin-top: 0.25rem;
+}
+.ord-back:hover { border-color: var(--primary); color: var(--primary); }
+.ord-title { font-size: 1.75rem; font-weight: 900; margin: 0 0 0.2rem; }
+.ord-sub { font-size: 0.88rem; color: var(--text-2); margin: 0; }
+
+/* Stats */
+.ord-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+@media (max-width: 560px) { .ord-stats { grid-template-columns: 1fr 1fr; } }
+.ord-stat-card {
+  background: #fff; border-radius: var(--radius); padding: 1.25rem;
+  box-shadow: var(--shadow); border: 1px solid var(--border);
+  display: flex; flex-direction: column; gap: 0.25rem;
+}
+.ord-stat-card.accent { background: linear-gradient(135deg, var(--primary), #7c3aed); color: #fff; border-color: transparent; }
+.ord-stat-n { font-size: 1.5rem; font-weight: 900; color: var(--primary); line-height: 1; }
+.ord-stat-card.accent .ord-stat-n { color: #fff; }
+.ord-stat-l { font-size: 0.78rem; color: var(--text-2); font-weight: 500; }
+.ord-stat-card.accent .ord-stat-l { color: rgba(255,255,255,.75); }
+
+/* Loading */
+.ord-loading { display: flex; flex-direction: column; gap: 1rem; }
+.ord-skeleton {
+  height: 72px; border-radius: var(--radius); background: #e2e8f0;
+  animation: shimmer 1.4s infinite;
+  background: linear-gradient(90deg, #e2e8f0 25%, #f1f5f9 50%, #e2e8f0 75%);
+  background-size: 200% 100%;
+}
+@keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+
+/* Empty */
+.ord-empty {
+  display: flex; flex-direction: column; align-items: center;
+  text-align: center; padding: 4rem 2rem; gap: 0.75rem;
+}
+.ord-empty-icon { font-size: 4rem; }
+.ord-empty h3 { font-size: 1.3rem; font-weight: 800; margin: 0; }
+.ord-empty p { color: var(--text-2); font-size: 0.9rem; max-width: 380px; margin: 0 0 0.75rem; }
+.ord-btn-primary {
+  background: var(--primary); color: #fff; border: none;
+  padding: 0.75rem 1.5rem; border-radius: 10px; font-size: 0.9rem;
+  font-weight: 700; cursor: pointer; font-family: inherit; transition: all .15s;
+}
+.ord-btn-primary:hover { background: #4338ca; transform: translateY(-1px); }
+
+/* Liste commandes */
+.ord-list { display: flex; flex-direction: column; gap: 0.85rem; }
+
+.ord-card {
+  background: #fff; border-radius: var(--radius);
+  box-shadow: var(--shadow); border: 1px solid var(--border); overflow: hidden;
+  transition: box-shadow .2s;
+}
+.ord-card.open { box-shadow: 0 4px 20px rgba(79,70,229,.12); border-color: rgba(79,70,229,.2); }
+
+.ord-card-head {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1.1rem 1.5rem; cursor: pointer; gap: 1rem;
+  transition: background .12s; flex-wrap: wrap;
+}
+.ord-card-head:hover { background: #fafbff; }
+
+.ord-card-left { display: flex; align-items: center; gap: 1rem; }
+.ord-icon {
+  width: 42px; height: 42px; border-radius: 10px;
+  background: var(--primary-light); display: flex; align-items: center;
+  justify-content: center; font-size: 1.2rem; flex-shrink: 0;
+}
+.ord-card-id { font-weight: 700; font-size: 0.95rem; color: var(--text); }
+.ord-card-date { font-size: 0.78rem; color: var(--text-2); margin-top: 0.15rem; }
+
+.ord-card-right { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+.ord-status {
+  padding: 0.25rem 0.7rem; border-radius: 999px;
+  font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em;
+}
+.status-pending   { background: #fef3c7; color: #d97706; }
+.status-confirmed { background: #dbeafe; color: #1d4ed8; }
+.status-delivered { background: #d1fae5; color: #059669; }
+.status-cancelled { background: #fee2e2; color: #dc2626; }
+
+.ord-price { font-weight: 800; font-size: 0.95rem; color: var(--primary); }
+.ord-chevron { color: var(--text-3); font-size: 0.7rem; }
+
+/* Corps détaillé */
+.ord-card-body { border-top: 1px solid var(--border); padding: 0.5rem 0; }
+.ord-items-header {
+  display: flex; justify-content: space-between;
+  padding: 0.5rem 1.5rem; background: var(--bg);
+  font-size: 0.72rem; font-weight: 700; color: var(--text-3); text-transform: uppercase; letter-spacing: .05em;
+}
+.ord-item {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 0.75rem 1.5rem; border-top: 1px solid var(--border); font-size: 0.88rem;
+}
+.ord-item-name { color: var(--text); }
+.ord-item-price { color: var(--secondary); font-weight: 700; }
+.ord-item-total {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 0.85rem 1.5rem; border-top: 2px solid var(--border);
+  font-weight: 800; font-size: 0.95rem; background: var(--bg);
+}
+.ord-item-total span:last-child { color: var(--primary); }
+.ord-no-items { padding: 1rem 1.5rem; color: var(--text-2); font-size: 0.85rem; }
