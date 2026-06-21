@@ -18,15 +18,12 @@ const MyEnrollments = () => {
 
   const [enrollments, setEnrollments] = useState([]);
   const [loading, setLoading] = useState(true);
-  const userEmail = localStorage.getItem('userEmail') || '';
-
   useEffect(() => {
-    if (!userEmail) return;
-    api.get(`/enrollments/my?email=${encodeURIComponent(userEmail)}`)
+    api.get('/enrollments/my') // l'email est extrait du JWT côté serveur
       .then(r => setEnrollments(r.data))
       .catch(console.error)
       .finally(() => setLoading(false));
-  }, [userEmail]);
+  }, []);
 
   const t = (fr, en) => lang === 'en' ? en : fr;
 

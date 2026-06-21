@@ -176,7 +176,7 @@ const LandingPage = () => {
             </div>
             <div className="lp-mission-card lp-mc2">
               <span className="lp-mc-icon">🏫</span>
-              <span>9 établissements</span>
+              <span>{stats.schools > 0 ? `${stats.schools} établissements` : 'Tout le Cameroun'}</span>
             </div>
             <div className="lp-mission-card lp-mc3">
               <span className="lp-mc-icon">💳</span>

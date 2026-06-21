@@ -7,7 +7,7 @@ export default defineConfig({
     react(),
     VitePWA({
       registerType: 'autoUpdate',
-      includeAssets: ['favicon.ico', 'icon.svg'],
+      includeAssets: ['favicon.ico', 'icon.svg', 'icon-192.png', 'icon-512.png'],
       manifest: {
         name: 'EducConnect — Portail Scolaire Cameroun',
         short_name: 'EducConnect',

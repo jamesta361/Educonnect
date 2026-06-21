@@ -67,6 +67,7 @@ public class SecurityConfig {
                 .requestMatchers(HttpMethod.PUT,    "/api/schools/**").hasRole("ADMIN")
                 .requestMatchers(HttpMethod.DELETE, "/api/schools/**").hasRole("ADMIN")
                 .requestMatchers(HttpMethod.GET,    "/api/orders").hasRole("ADMIN")
+                .requestMatchers(HttpMethod.PUT,    "/api/orders/**").hasRole("ADMIN")
                 .requestMatchers(HttpMethod.GET,    "/api/enrollments").hasRole("ADMIN")
                 .requestMatchers(HttpMethod.PUT,    "/api/enrollments/**").hasRole("ADMIN")
                 // Tout le reste : authentifié

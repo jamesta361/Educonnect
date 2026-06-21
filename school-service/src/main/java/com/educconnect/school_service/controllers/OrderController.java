@@ -64,5 +64,18 @@ public class OrderController {
         return ResponseEntity.ok(orderRepository.findByUserEmail(email));
     }
 
+    @PutMapping("/{id}/status")
+    public ResponseEntity<?> updateStatus(@PathVariable Long id, @RequestBody Map<String, String> body) {
+        return orderRepository.findById(id).map(order -> {
+            String newStatus = body.get("status");
+            if (newStatus == null || !List.of("PENDING", "CONFIRMED", "DELIVERED").contains(newStatus)) {
+                return ResponseEntity.badRequest().body(Map.of("error", "Statut invalide"));
+            }
+            order.setStatus(newStatus);
+            orderRepository.save(order);
+            return ResponseEntity.ok(Map.of("id", order.getId(), "status", order.getStatus()));
+        }).orElse(ResponseEntity.notFound().build());
+    }
+
     record OrderRequest(String userEmail, List<Long> supplyIds, BigDecimal totalAmount, String paymentReference) {}
 }

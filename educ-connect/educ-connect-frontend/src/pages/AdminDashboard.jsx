@@ -10,7 +10,7 @@ import { useToast } from '../context/ToastContext';
 import './AdminDashboard.css';
 
 const emptyForm = { name: '', city: '', biography: '', imageUrl: '' };
-const CITIES = ['Yaoundé', 'Douala', 'Bafoussam', 'Garoua', 'Buea'];
+const CITIES = ['Yaoundé', 'Douala', 'Bafoussam', 'Bamenda', 'Buea', 'Garoua', 'Maroua', 'Ngaoundéré', 'Bertoua', 'Ebolowa'];
 const PIE_COLORS = ['#2563eb', '#16a34a', '#f59e0b', '#ef4444', '#8b5cf6', '#0891b2'];
 
 function schoolType(name = '') {
@@ -72,6 +72,14 @@ const AdminDashboard = () => {
       setEnrollments(prev => prev.map(e => e.id === id ? { ...e, status } : e));
       toast.success(status === 'ACCEPTED' ? 'Inscription acceptée ✓' : 'Inscription refusée');
     } catch { toast.error('Erreur lors de la mise à jour du statut.'); }
+  };
+
+  const updateOrderStatus = async (id, status) => {
+    try {
+      await api.put(`/orders/${id}/status`, { status });
+      setOrders(prev => prev.map(o => o.id === id ? { ...o, status } : o));
+      toast.success(status === 'CONFIRMED' ? 'Commande confirmée ✓' : 'Commande marquée livrée ✓');
+    } catch { toast.error('Erreur lors de la mise à jour de la commande.'); }
   };
 
   useEffect(() => { fetchAll(); }, []);
@@ -324,6 +332,25 @@ const AdminDashboard = () => {
           </div>
         ) : tab === 'inscriptions' ? (
           /* ── Table inscriptions ── */
+          <div>
+          <div style={{ display: 'flex', justifyContent: 'flex-end', marginBottom: '0.75rem' }}>
+            <button className="adm-btn-create" style={{ fontSize: '0.8rem', padding: '0.5rem 1rem' }}
+              onClick={() => {
+                const rows = [['#','Élève','Classe','École','Parent','Téléphone','Email','Statut']];
+                enrollments.forEach(e => rows.push([
+                  e.id, e.studentName, e.desiredClass, e.school?.name || '',
+                  e.parentName, e.parentPhone, e.parentEmail,
+                  STATUS_ENRL[e.status]?.label || e.status
+                ]));
+                const csv = rows.map(r => r.map(v => `"${(v||'').toString().replace(/"/g,'""')}"`).join(',')).join('\n');
+                const a = document.createElement('a');
+                a.href = 'data:text/csv;charset=utf-8,' + encodeURIComponent('﻿' + csv);
+                a.download = `inscriptions-${new Date().toISOString().slice(0,10)}.csv`;
+                a.click();
+              }}>
+              ⬇ Exporter CSV
+            </button>
+          </div>
           <div className="adm-table-wrap">
             <table className="adm-table">
               <thead>
@@ -372,6 +399,7 @@ const AdminDashboard = () => {
               </tbody>
             </table>
           </div>
+          </div>
         ) : (
           /* ── Table commandes ── */
           <div className="adm-table-wrap">
@@ -384,11 +412,12 @@ const AdminDashboard = () => {
                   <th>Total</th>
                   <th>Statut</th>
                   <th>Date</th>
+                  <th>Actions</th>
                 </tr>
               </thead>
               <tbody>
                 {orders.length === 0 ? (
-                  <tr><td colSpan={6} className="adm-empty-row">Aucune commande pour le moment.</td></tr>
+                  <tr><td colSpan={7} className="adm-empty-row">Aucune commande pour le moment.</td></tr>
                 ) : orders.slice().reverse().map(o => (
                   <tr key={o.id}>
                     <td>#{o.id}</td>
@@ -405,6 +434,20 @@ const AdminDashboard = () => {
                     </td>
                     <td className="adm-date">
                       {o.orderDate ? new Date(o.orderDate).toLocaleDateString('fr-FR') : '—'}
+                    </td>
+                    <td>
+                      <div className="adm-actions">
+                        {o.status === 'PENDING' && (
+                          <button className="adm-btn-edit" onClick={() => updateOrderStatus(o.id, 'CONFIRMED')}>Confirmer</button>
+                        )}
+                        {o.status === 'CONFIRMED' && (
+                          <button className="adm-btn-view" style={{ background: '#16a34a', color: '#fff', border: 'none' }}
+                            onClick={() => updateOrderStatus(o.id, 'DELIVERED')}>Livrée ✓</button>
+                        )}
+                        {o.status === 'DELIVERED' && (
+                          <span style={{ fontSize: '0.78rem', color: 'var(--text-3)' }}>—</span>
+                        )}
+                      </div>
                     </td>
                   </tr>
                 ))}

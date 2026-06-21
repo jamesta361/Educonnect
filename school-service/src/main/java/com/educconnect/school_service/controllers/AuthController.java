@@ -7,6 +7,7 @@ import com.educconnect.school_service.services.EmailVerificationService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.Authentication;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.web.bind.annotation.*;
 
@@ -92,7 +93,7 @@ public class AuthController {
         user.setEmail(email.trim());
         user.setTelephone((String) request.get("telephone"));
         user.setPassword(passwordEncoder.encode((String) request.get("password")));
-        user.setRole("USER");
+        user.setRole("USER"); // toujours forcé, jamais lu depuis le body
 
         User savedUser = userRepository.save(user);
 
@@ -106,10 +107,10 @@ public class AuthController {
         return ResponseEntity.ok(response);
     }
 
-    // --- Mise à jour du profil ---
+    // --- Mise à jour du profil (email lu depuis le JWT, pas depuis le body) ---
     @PutMapping("/profile")
-    public ResponseEntity<?> updateProfile(@RequestBody Map<String, String> request) {
-        String email = request.get("email");
+    public ResponseEntity<?> updateProfile(@RequestBody Map<String, String> request, Authentication auth) {
+        String email = auth.getName(); // depuis le JWT uniquement
         String nom   = request.get("nom");
         User user = userRepository.findByEmail(email);
         if (user == null) return ResponseEntity.notFound().build();
@@ -121,10 +122,10 @@ public class AuthController {
         return ResponseEntity.ok(resp);
     }
 
-    // --- Changement de mot de passe ---
+    // --- Changement de mot de passe (email depuis le JWT) ---
     @PutMapping("/change-password")
-    public ResponseEntity<?> changePassword(@RequestBody Map<String, String> request) {
-        String email       = request.get("email");
+    public ResponseEntity<?> changePassword(@RequestBody Map<String, String> request, Authentication auth) {
+        String email       = auth.getName(); // depuis le JWT uniquement
         String currentPw   = request.get("currentPassword");
         String newPw       = request.get("newPassword");
         User user = userRepository.findByEmail(email);
@@ -140,7 +141,7 @@ public class AuthController {
         return ResponseEntity.ok(resp);
     }
 
-    // --- Inscription directe (conservée pour compatibilité) ---
+    // --- Inscription directe (role toujours forcé à USER, jamais depuis le body) ---
     @PostMapping("/register")
     public ResponseEntity<?> register(@RequestBody User user) {
         if (userRepository.findByEmail(user.getEmail()) != null) {
@@ -149,6 +150,7 @@ public class AuthController {
             return ResponseEntity.badRequest().body(error);
         }
         user.setPassword(passwordEncoder.encode(user.getPassword()));
+        user.setRole("USER"); // sécurité : le rôle ne peut pas être imposé depuis le client
         User savedUser = userRepository.save(user);
         Map<String, String> response = new HashMap<>();
         response.put("message", "Inscription réussie pour : " + savedUser.getEmail());

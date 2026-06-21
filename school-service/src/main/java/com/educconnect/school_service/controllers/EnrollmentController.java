@@ -5,6 +5,7 @@ import com.educconnect.school_service.entities.School;
 import com.educconnect.school_service.repositories.EnrollmentRepository;
 import com.educconnect.school_service.repositories.SchoolRepository;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -55,7 +56,9 @@ public class EnrollmentController {
     }
 
     @GetMapping("/my")
-    public ResponseEntity<List<Enrollment>> mine(@RequestParam String email) {
+    public ResponseEntity<List<Enrollment>> mine(Authentication auth) {
+        // email extrait du JWT, jamais depuis les paramètres de l'URL
+        String email = auth.getName();
         return ResponseEntity.ok(enrollmentRepo.findByParentEmail(email));
     }
 
