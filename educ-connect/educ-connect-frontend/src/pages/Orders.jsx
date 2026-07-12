@@ -11,15 +11,13 @@ const Orders = () => {
   const [orders, setOrders] = useState([]);
   const [loading, setLoading] = useState(true);
   const [expanded, setExpanded] = useState(null);
-  const userEmail = localStorage.getItem('userEmail');
-
   useEffect(() => {
-    if (!userEmail) return;
-    api.get(`/orders/user/${encodeURIComponent(userEmail)}`)
+    // Email extrait du JWT côté serveur — plus d'IDOR possible
+    api.get('/orders/my')
       .then(r => setOrders(r.data))
       .catch(console.error)
       .finally(() => setLoading(false));
-  }, [userEmail]);
+  }, []);
 
   const statusLabel = (status) => {
     const map = {

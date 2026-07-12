@@ -10,10 +10,13 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 @RestController
 @RequestMapping("/api/enrollments")
 public class EnrollmentController {
+
+    private static final Set<String> VALID_STATUSES = Set.of("PENDING", "ACCEPTED", "REJECTED");
 
     private final EnrollmentRepository enrollmentRepo;
     private final SchoolRepository schoolRepo;
@@ -25,16 +28,38 @@ public class EnrollmentController {
 
     @PostMapping
     public ResponseEntity<?> create(@RequestBody Map<String, Object> body) {
-        Long schoolId = Long.valueOf(body.get("schoolId").toString());
+        // Validation schoolId
+        Object schoolIdObj = body.get("schoolId");
+        if (schoolIdObj == null) {
+            return ResponseEntity.badRequest().body(Map.of("error", "schoolId est obligatoire"));
+        }
+        Long schoolId;
+        try {
+            schoolId = Long.valueOf(schoolIdObj.toString());
+        } catch (NumberFormatException e) {
+            return ResponseEntity.badRequest().body(Map.of("error", "schoolId invalide"));
+        }
+
         School school = schoolRepo.findById(schoolId).orElse(null);
         if (school == null) return ResponseEntity.badRequest().body(Map.of("error", "École introuvable"));
 
+        // Validation champs obligatoires
+        String studentName = (String) body.get("studentName");
+        String parentEmail = (String) body.get("parentEmail");
+        String desiredClass = (String) body.get("desiredClass");
+        if (studentName == null || studentName.isBlank()) {
+            return ResponseEntity.badRequest().body(Map.of("error", "studentName est obligatoire"));
+        }
+        if (parentEmail == null || parentEmail.isBlank()) {
+            return ResponseEntity.badRequest().body(Map.of("error", "parentEmail est obligatoire"));
+        }
+
         Enrollment e = new Enrollment();
-        e.setStudentName((String) body.get("studentName"));
-        e.setParentName((String) body.get("parentName"));
-        e.setParentPhone((String) body.get("parentPhone"));
-        e.setParentEmail((String) body.get("parentEmail"));
-        e.setDesiredClass((String) body.get("desiredClass"));
+        e.setStudentName(studentName.trim());
+        e.setParentName((String) body.getOrDefault("parentName", ""));
+        e.setParentPhone((String) body.getOrDefault("parentPhone", ""));
+        e.setParentEmail(parentEmail.trim());
+        e.setDesiredClass(desiredClass != null ? desiredClass.trim() : "");
         e.setSchool(school);
 
         Enrollment saved = enrollmentRepo.save(e);
@@ -55,17 +80,20 @@ public class EnrollmentController {
         return ResponseEntity.ok(enrollmentRepo.findBySchoolId(schoolId));
     }
 
+    // Email extrait du JWT — impossible de voir les inscriptions d'un autre utilisateur
     @GetMapping("/my")
     public ResponseEntity<List<Enrollment>> mine(Authentication auth) {
-        // email extrait du JWT, jamais depuis les paramètres de l'URL
-        String email = auth.getName();
-        return ResponseEntity.ok(enrollmentRepo.findByParentEmail(email));
+        return ResponseEntity.ok(enrollmentRepo.findByParentEmail(auth.getName()));
     }
 
     @PutMapping("/{id}/status")
     public ResponseEntity<?> updateStatus(@PathVariable Long id, @RequestBody Map<String, String> body) {
+        String newStatus = body.get("status");
+        if (newStatus == null || !VALID_STATUSES.contains(newStatus)) {
+            return ResponseEntity.badRequest().body(Map.of("error", "Statut invalide. Valeurs acceptées : PENDING, ACCEPTED, REJECTED"));
+        }
         return enrollmentRepo.findById(id).map(e -> {
-            e.setStatus(body.get("status"));
+            e.setStatus(newStatus);
             enrollmentRepo.save(e);
             return ResponseEntity.ok(Map.of("message", "Statut mis à jour", "status", e.getStatus()));
         }).orElse(ResponseEntity.notFound().build());

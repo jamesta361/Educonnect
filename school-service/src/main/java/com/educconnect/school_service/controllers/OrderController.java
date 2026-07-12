@@ -5,6 +5,7 @@ import com.educconnect.school_service.entities.Supply;
 import com.educconnect.school_service.repositories.OrderRepository;
 import com.educconnect.school_service.repositories.SupplyRepository;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 
 import java.math.BigDecimal;
@@ -25,8 +26,17 @@ public class OrderController {
     }
 
     @PostMapping
-    public ResponseEntity<?> createOrder(@RequestBody OrderRequest req) {
+    public ResponseEntity<?> createOrder(@RequestBody OrderRequest req, Authentication auth) {
+        if (req.supplyIds() == null || req.supplyIds().isEmpty()) {
+            return ResponseEntity.badRequest().body(Map.of("error", "La liste de fournitures est vide"));
+        }
+        // Email toujours depuis le JWT, jamais depuis le body (prévient le hijacking de compte)
+        String userEmail = auth.getName();
+
         List<Supply> supplies = supplyRepository.findAllById(req.supplyIds());
+        if (supplies.isEmpty()) {
+            return ResponseEntity.badRequest().body(Map.of("error", "Aucune fourniture trouvée"));
+        }
 
         BigDecimal total = supplies.stream()
             .map(Supply::getPrice)
@@ -34,7 +44,7 @@ public class OrderController {
             .reduce(BigDecimal.ZERO, BigDecimal::add);
 
         Order order = new Order();
-        order.setUserEmail(req.userEmail());
+        order.setUserEmail(userEmail);
         order.setSupplies(supplies);
         order.setTotalPrice(total);
         order.setOrderDate(LocalDateTime.now());
@@ -59,9 +69,10 @@ public class OrderController {
         return ResponseEntity.ok(orderRepository.findAll());
     }
 
-    @GetMapping("/user/{email}")
-    public ResponseEntity<List<Order>> getOrdersByUser(@PathVariable String email) {
-        return ResponseEntity.ok(orderRepository.findByUserEmail(email));
+    // Retourne uniquement les commandes de l'utilisateur authentifié (plus d'IDOR)
+    @GetMapping("/my")
+    public ResponseEntity<List<Order>> getMyOrders(Authentication auth) {
+        return ResponseEntity.ok(orderRepository.findByUserEmail(auth.getName()));
     }
 
     @PutMapping("/{id}/status")
@@ -77,5 +88,5 @@ public class OrderController {
         }).orElse(ResponseEntity.notFound().build());
     }
 
-    record OrderRequest(String userEmail, List<Long> supplyIds, BigDecimal totalAmount, String paymentReference) {}
+    record OrderRequest(List<Long> supplyIds, BigDecimal totalAmount, String paymentReference) {}
 }

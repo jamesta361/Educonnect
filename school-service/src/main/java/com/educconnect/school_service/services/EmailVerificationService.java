@@ -7,7 +7,6 @@ import org.springframework.stereotype.Service;
 
 import java.security.SecureRandom;
 import java.time.Instant;
-import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
 @Service
@@ -16,15 +15,16 @@ public class EmailVerificationService {
     @Autowired
     private JavaMailSender mailSender;
 
-    private record OtpEntry(String code, Instant expiresAt) {}
-
-    private final Map<String, OtpEntry> otpCache = new ConcurrentHashMap<>();
+    // Static : une seule instance, pas de re-seeding à chaque appel
+    private static final SecureRandom RNG = new SecureRandom();
     private static final long OTP_TTL_SECONDS = 600; // 10 minutes
 
+    private record OtpEntry(String code, Instant expiresAt) {}
+
+    private final ConcurrentHashMap<String, OtpEntry> otpCache = new ConcurrentHashMap<>();
+
     public String generateOtp(String email) {
-        // SecureRandom au lieu de Random — imprévisible cryptographiquement
-        SecureRandom rng = new SecureRandom();
-        String otp = String.format("%06d", rng.nextInt(1_000_000));
+        String otp = String.format("%06d", RNG.nextInt(1_000_000));
         otpCache.put(email, new OtpEntry(otp, Instant.now().plusSeconds(OTP_TTL_SECONDS)));
         return otp;
     }
@@ -38,10 +38,15 @@ public class EmailVerificationService {
     }
 
     public boolean validateOtp(String email, String otp) {
-        OtpEntry entry = otpCache.get(email);
+        // Suppression atomique : garantit qu'un OTP ne peut être consommé qu'une seule fois
+        // même en cas de requêtes concurrentes
+        OtpEntry[] holder = new OtpEntry[1];
+        otpCache.compute(email, (k, entry) -> {
+            holder[0] = entry;
+            return null; // supprime toujours l'entrée
+        });
+        OtpEntry entry = holder[0];
         if (entry == null) return false;
-        // Supprimer l'entrée dans tous les cas (valide ou expiré) — pas de réutilisation
-        otpCache.remove(email);
         if (Instant.now().isAfter(entry.expiresAt())) return false;
         return entry.code().equals(otp);
     }

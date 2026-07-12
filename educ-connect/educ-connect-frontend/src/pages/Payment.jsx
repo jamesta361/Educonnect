@@ -33,7 +33,12 @@ const Payment = () => {
   const toast = useToast();
   const { clearCart } = useCart();
 
-  const { totalPrice = 0, orderData = {} } = location.state || {};
+  // Si l'utilisateur rafraîchit la page, location.state est perdu — on redirige
+  if (!location.state || !location.state.orderData?.supplyIds?.length) {
+    navigate('/cart', { replace: true });
+    return null;
+  }
+  const { totalPrice = 0, orderData = {} } = location.state;
 
   const [operator, setOperator] = useState(null);
   const [phone, setPhone] = useState('');
@@ -58,22 +63,20 @@ const Payment = () => {
       });
       const reference = payRes.data.reference || `EC-${Date.now()}`;
 
-      // 2. Enregistrer la commande en base
-      if (orderData?.supplyIds?.length > 0) {
-        await api.post('/orders', {
-          userEmail: orderData.userEmail,
-          supplyIds: orderData.supplyIds,
-          totalAmount: totalPrice,
-          paymentReference: reference,
-        });
-      }
+      // 2. Enregistrer la commande en base (email lu depuis le JWT côté serveur)
+      await api.post('/orders', {
+        supplyIds: orderData.supplyIds,
+        totalAmount: totalPrice,
+        paymentReference: reference,
+      });
 
+      // Panier vidé SEULEMENT après confirmation de la commande
       clearCart();
       setRef(reference);
       setDone(true);
       toast.success('Paiement initié ! Confirmez sur votre téléphone.');
     } catch {
-      toast.error('Erreur lors de l\'initiation du paiement. Réessayez.');
+      toast.error('Erreur lors du paiement. Votre panier a été conservé.');
     } finally {
       setLoading(false);
     }

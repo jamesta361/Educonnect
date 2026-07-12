@@ -52,10 +52,8 @@ public class AuthController {
 
             try {
                 emailVerificationService.sendOtpEmail(email.trim(), otp);
-                System.out.println("📩 Email envoyé avec succès à : " + email.trim());
             } catch (Exception mailException) {
-                System.out.println("❌ ÉCHEC DE L'ENVOI DU MAIL.");
-                System.out.println("🔑 [TEST LOCAL] CODE OTP POUR [" + email.trim() + "] : " + otp);
+                // Ne jamais logger l'OTP en clair — vérifier l'email de l'utilisateur
             }
 
             Map<String, String> response = new HashMap<>();

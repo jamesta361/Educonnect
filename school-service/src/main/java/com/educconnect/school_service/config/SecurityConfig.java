@@ -62,6 +62,13 @@ public class SecurityConfig {
                 // Swagger
                 .requestMatchers("/swagger-ui/**", "/swagger-ui.html",
                                  "/v3/api-docs/**", "/v3/api-docs").permitAll()
+                // Endpoints utilisateur explicitement authentifiés
+                .requestMatchers(HttpMethod.GET,  "/api/orders/my").authenticated()
+                .requestMatchers(HttpMethod.POST, "/api/orders").authenticated()
+                .requestMatchers(HttpMethod.GET,  "/api/enrollments/my").authenticated()
+                .requestMatchers(HttpMethod.POST, "/api/enrollments").authenticated()
+                .requestMatchers(HttpMethod.PUT,  "/api/auth/profile").authenticated()
+                .requestMatchers(HttpMethod.PUT,  "/api/auth/change-password").authenticated()
                 // Admin uniquement
                 .requestMatchers(HttpMethod.POST,   "/api/schools").hasRole("ADMIN")
                 .requestMatchers(HttpMethod.PUT,    "/api/schools/**").hasRole("ADMIN")

@@ -11,12 +11,11 @@ const Cart = () => {
 
   const handleOrder = () => {
     if (cart.length === 0) return;
-    const userEmail = localStorage.getItem('userEmail');
+    // userEmail n'est plus envoyé dans le body — le backend le lit depuis le JWT
     navigate('/payment', {
       state: {
         totalPrice,
         orderData: {
-          userEmail,
           supplyIds: cart.map(i => i.id),
           totalAmount: totalPrice,
         }

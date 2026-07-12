@@ -65,7 +65,7 @@ public class DataSeeder implements ApplicationRunner {
             admin.setPassword(passwordEncoder.encode(ADMIN_PASS));
             admin.setRole("ADMIN");
             userRepo.save(admin);
-            System.out.println("👤 Admin créé → " + ADMIN_EMAIL + " / " + ADMIN_PASS);
+            System.out.println("👤 Compte admin créé : " + ADMIN_EMAIL);
         }
 
         // Déjà complètement rempli → rien à faire
