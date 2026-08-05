@@ -4,6 +4,7 @@ import com.educconnect.school_service.entities.Enrollment;
 import com.educconnect.school_service.entities.School;
 import com.educconnect.school_service.repositories.EnrollmentRepository;
 import com.educconnect.school_service.repositories.SchoolRepository;
+import com.educconnect.school_service.services.EmailVerificationService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
@@ -20,10 +21,13 @@ public class EnrollmentController {
 
     private final EnrollmentRepository enrollmentRepo;
     private final SchoolRepository schoolRepo;
+    private final EmailVerificationService emailService;
 
-    public EnrollmentController(EnrollmentRepository enrollmentRepo, SchoolRepository schoolRepo) {
+    public EnrollmentController(EnrollmentRepository enrollmentRepo, SchoolRepository schoolRepo,
+                                EmailVerificationService emailService) {
         this.enrollmentRepo = enrollmentRepo;
         this.schoolRepo = schoolRepo;
+        this.emailService = emailService;
     }
 
     @PostMapping
@@ -95,6 +99,14 @@ public class EnrollmentController {
         return enrollmentRepo.findById(id).map(e -> {
             e.setStatus(newStatus);
             enrollmentRepo.save(e);
+            // Notifier le parent par email (hors PENDING)
+            if (!"PENDING".equals(newStatus)) {
+                try {
+                    emailService.sendStatusEmail(e.getParentEmail(), e.getStudentName(), newStatus);
+                } catch (Exception ignored) {
+                    // Échec d'envoi email : ne pas bloquer la mise à jour du statut
+                }
+            }
             return ResponseEntity.ok(Map.of("message", "Statut mis à jour", "status", e.getStatus()));
         }).orElse(ResponseEntity.notFound().build());
     }

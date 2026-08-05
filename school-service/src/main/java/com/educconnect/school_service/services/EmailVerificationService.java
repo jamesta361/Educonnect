@@ -37,6 +37,31 @@ public class EmailVerificationService {
         mailSender.send(message);
     }
 
+    public void sendStatusEmail(String toEmail, String studentName, String status) {
+        SimpleMailMessage message = new SimpleMailMessage();
+        message.setTo(toEmail);
+        if ("ACCEPTED".equals(status)) {
+            message.setSubject("Inscription acceptée - EducConnect");
+            message.setText(
+                "Bonjour,\n\n" +
+                "Nous avons le plaisir de vous informer que la demande d'inscription de " +
+                studentName + " a été ACCEPTÉE.\n\n" +
+                "Bienvenue sur EducConnect !\n\n" +
+                "L'équipe EducConnect"
+            );
+        } else {
+            message.setSubject("Inscription non retenue - EducConnect");
+            message.setText(
+                "Bonjour,\n\n" +
+                "Nous sommes au regret de vous informer que la demande d'inscription de " +
+                studentName + " n'a pas été retenue cette année.\n\n" +
+                "Pour plus d'informations, veuillez contacter directement l'établissement.\n\n" +
+                "L'équipe EducConnect"
+            );
+        }
+        mailSender.send(message);
+    }
+
     public boolean validateOtp(String email, String otp) {
         // Suppression atomique : garantit qu'un OTP ne peut être consommé qu'une seule fois
         // même en cas de requêtes concurrentes
