@@ -13,6 +13,7 @@ import Payment from './pages/Payment';
 import Enrollment from './pages/Enrollment';
 import Calendar from './pages/Calendar';
 import MyEnrollments from './pages/MyEnrollments';
+import Accessories from './pages/Accessories';
 import NotFound from './pages/NotFound';
 import ProtectedRoute from './components/ProtectedRoute';
 
@@ -36,6 +37,7 @@ function App() {
         <Route path="/enrollment/:schoolId/:schoolName" element={<ProtectedRoute><Enrollment /></ProtectedRoute>} />
         <Route path="/calendar" element={<ProtectedRoute><Calendar /></ProtectedRoute>} />
         <Route path="/my-enrollments" element={<ProtectedRoute><MyEnrollments /></ProtectedRoute>} />
+        <Route path="/accessories" element={<ProtectedRoute><Accessories /></ProtectedRoute>} />
 
         {/* Route admin uniquement */}
         <Route path="/admin" element={<ProtectedRoute adminOnly={true}><AdminDashboard /></ProtectedRoute>} />

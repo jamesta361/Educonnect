@@ -1,8 +1,10 @@
 package com.educconnect.school_service.seeder;
 
+import com.educconnect.school_service.entities.Accessory;
 import com.educconnect.school_service.entities.Classroom;
 import com.educconnect.school_service.entities.School;
 import com.educconnect.school_service.entities.Supply;
+import com.educconnect.school_service.repositories.AccessoryRepository;
 import com.educconnect.school_service.repositories.ClassroomRepository;
 import com.educconnect.school_service.repositories.EnrollmentRepository;
 import com.educconnect.school_service.repositories.OrderRepository;
@@ -28,6 +30,7 @@ public class DataSeeder implements ApplicationRunner {
     private final SchoolRepository      schoolRepo;
     private final ClassroomRepository   classroomRepo;
     private final SupplyRepository      supplyRepo;
+    private final AccessoryRepository   accessoryRepo;
     private final EnrollmentRepository  enrollmentRepo;
     private final OrderRepository       orderRepo;
     private final UserRepository        userRepo;
@@ -35,12 +38,14 @@ public class DataSeeder implements ApplicationRunner {
     private final GeometryFactory gf = new GeometryFactory(new PrecisionModel(), 4326);
 
     public DataSeeder(SchoolRepository schoolRepo, ClassroomRepository classroomRepo,
-                      SupplyRepository supplyRepo, EnrollmentRepository enrollmentRepo,
+                      SupplyRepository supplyRepo, AccessoryRepository accessoryRepo,
+                      EnrollmentRepository enrollmentRepo,
                       OrderRepository orderRepo, UserRepository userRepo,
                       PasswordEncoder passwordEncoder) {
         this.schoolRepo      = schoolRepo;
         this.classroomRepo   = classroomRepo;
         this.supplyRepo      = supplyRepo;
+        this.accessoryRepo   = accessoryRepo;
         this.enrollmentRepo  = enrollmentRepo;
         this.orderRepo       = orderRepo;
         this.userRepo        = userRepo;
@@ -880,8 +885,44 @@ public class DataSeeder implements ApplicationRunner {
             cr("Form 5", en("form5"))
         ));
 
+        // ── Accessoires EducConnect ──────────────────────────────────────
+        if (accessoryRepo.count() == 0) {
+            seedAccessory("Gourde inox 500ml", "Gourde en acier inoxydable, idéale pour l'école. Garde les boissons fraîches jusqu'à 12h. Sans BPA, facile à nettoyer.", new BigDecimal("3000"), "GOURDE", 50);
+            seedAccessory("Gourde isotherme 750ml", "Double paroi isotherme : maintient chaud 8h ou froid 16h. Parfaite pour les longues journées scolaires.", new BigDecimal("6500"), "GOURDE", 30);
+            seedAccessory("Gourde EducConnect édition spéciale", "Gourde officielle EducConnect 500ml, logo imprimé. Résistante aux chocs, couvercle anti-fuite.", new BigDecimal("4500"), "GOURDE", 40);
+
+            seedAccessory("Sac à dos scolaire 20L", "Sac robuste avec compartiment principal, poche frontale et bretelles rembourrées. Tissu polyester 600D résistant. Capacité 20L.", new BigDecimal("5000"), "SAC_A_DOS", 25);
+            seedAccessory("Sac à dos waterproof premium 30L", "Sac imperméable grande capacité avec compartiment PC 15\". Sangles ergonomiques, idéal pour les lycéens et étudiants.", new BigDecimal("13000"), "SAC_A_DOS", 15);
+            seedAccessory("Sac à dos EducConnect 25L", "Sac brandé EducConnect, double compartiment, logo brodé. Tissu oxford résistant, design exclusif.", new BigDecimal("8500"), "SAC_A_DOS", 20);
+
+            seedAccessory("Trousse garnie complète", "Contient : 10 stylos bille, 2 stylos plume, 4 crayons, gomme, règle 20cm, taille-crayon. Prête à l'emploi dès la rentrée.", new BigDecimal("3500"), "PAPETERIE", 60);
+            seedAccessory("Agenda scolaire 2025-2026", "320 pages, couverture rigide, planning hebdo et mensuel, calendrier officiel Cameroun. Parfait pour l'organisation scolaire.", new BigDecimal("2500"), "PAPETERIE", 50);
+            seedAccessory("Set de géométrie complet", "Règle 30cm, équerre 45°, rapporteur 180°, compas, crayon HB. Boîte métal robuste, homologué examens nationaux.", new BigDecimal("2000"), "PAPETERIE", 80);
+            seedAccessory("Bloc-notes A5 (lot de 3)", "3 blocs de 80 pages, papier 80g, quadrillé séyès. Idéal pour les prises de notes rapides en cours.", new BigDecimal("1500"), "PAPETERIE", 100);
+
+            seedAccessory("Calculatrice scientifique Casio fx-82MS", "240 fonctions, solaire + pile. Homologuée pour le BAC, BEPC et concours. La référence au Cameroun.", new BigDecimal("8500"), "ELECTRONIQUE", 20);
+            seedAccessory("Clé USB 32GB EducConnect", "USB 3.0 haute vitesse, 32GB, avec logo EducConnect. Stockez vos cours, devoirs et ressources scolaires.", new BigDecimal("3000"), "ELECTRONIQUE", 40);
+
+            seedAccessory("Blouse scolaire", "Blouse réglementaire 65% polyester 35% coton, lavage 40°C. Disponible en blanc ou bleu marine. Taille unique ajustable.", new BigDecimal("4000"), "TENUE", 35);
+            seedAccessory("Casquette EducConnect", "Casquette ajustable avec logo EducConnect brodé. 100% coton, protection solaire UV 30+. Disponible en bleu et noir.", new BigDecimal("3500"), "TENUE", 45);
+            seedAccessory("T-shirt EducConnect", "T-shirt officiel 100% coton peigné, sérigraphie haute résistance. Disponible en S, M, L, XL. Unisexe.", new BigDecimal("5000"), "TENUE", 30);
+
+            System.out.println("🛍️ " + accessoryRepo.count() + " accessoires EducConnect chargés.");
+        }
+
         System.out.printf("✅ DataSeeder terminé — %d établissements chargés dans les 10 régions du Cameroun !%n",
             schoolRepo.count());
+    }
+
+    private void seedAccessory(String name, String description, BigDecimal price, String category, int stock) {
+        Accessory a = new Accessory();
+        a.setName(name);
+        a.setDescription(description);
+        a.setPrice(price);
+        a.setCategory(category);
+        a.setStock(stock);
+        a.setAvailable(true);
+        accessoryRepo.save(a);
     }
 
     /* ─────────────────────────────────────────────────────────────

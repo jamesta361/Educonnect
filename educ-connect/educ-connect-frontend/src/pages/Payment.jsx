@@ -34,7 +34,8 @@ const Payment = () => {
   const { clearCart } = useCart();
 
   // Si l'utilisateur rafraîchit la page, location.state est perdu — on redirige
-  if (!location.state || !location.state.orderData?.supplyIds?.length) {
+  const od = location.state?.orderData;
+  if (!od || (!od.supplyIds?.length && !od.accessoryIds?.length)) {
     navigate('/cart', { replace: true });
     return null;
   }
@@ -65,8 +66,9 @@ const Payment = () => {
 
       // 2. Enregistrer la commande en base (email lu depuis le JWT côté serveur)
       await api.post('/orders', {
-        supplyIds: orderData.supplyIds,
-        totalAmount: totalPrice,
+        supplyIds:    orderData.supplyIds    || [],
+        accessoryIds: orderData.accessoryIds || [],
+        totalAmount:  totalPrice,
         paymentReference: reference,
       });
 

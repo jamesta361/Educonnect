@@ -59,6 +59,7 @@ public class SecurityConfig {
                 // Lecture publique (landing page + dashboard sans login)
                 .requestMatchers(HttpMethod.GET, "/api/schools/**").permitAll()
                 .requestMatchers(HttpMethod.GET, "/api/classrooms/**").permitAll()
+                .requestMatchers(HttpMethod.GET, "/api/accessories/**").permitAll()
                 // Swagger
                 .requestMatchers("/swagger-ui/**", "/swagger-ui.html",
                                  "/v3/api-docs/**", "/v3/api-docs").permitAll()
@@ -75,6 +76,9 @@ public class SecurityConfig {
                 .requestMatchers(HttpMethod.DELETE, "/api/schools/**").hasRole("ADMIN")
                 .requestMatchers(HttpMethod.GET,    "/api/orders").hasRole("ADMIN")
                 .requestMatchers(HttpMethod.PUT,    "/api/orders/**").hasRole("ADMIN")
+                .requestMatchers(HttpMethod.POST,   "/api/accessories").hasRole("ADMIN")
+                .requestMatchers(HttpMethod.PUT,    "/api/accessories/**").hasRole("ADMIN")
+                .requestMatchers(HttpMethod.DELETE, "/api/accessories/**").hasRole("ADMIN")
                 .requestMatchers(HttpMethod.GET,    "/api/enrollments").hasRole("ADMIN")
                 .requestMatchers(HttpMethod.PUT,    "/api/enrollments/**").hasRole("ADMIN")
                 // Tout le reste : authentifié

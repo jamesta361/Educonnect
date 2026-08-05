@@ -11,14 +11,12 @@ const Cart = () => {
 
   const handleOrder = () => {
     if (cart.length === 0) return;
-    // userEmail n'est plus envoyé dans le body — le backend le lit depuis le JWT
+    const supplyIds    = cart.filter(i => i.type !== 'accessory').map(i => i.id);
+    const accessoryIds = cart.filter(i => i.type === 'accessory').map(i => i.id);
     navigate('/payment', {
       state: {
         totalPrice,
-        orderData: {
-          supplyIds: cart.map(i => i.id),
-          totalAmount: totalPrice,
-        }
+        orderData: { supplyIds, accessoryIds, totalAmount: totalPrice },
       }
     });
   };
@@ -53,16 +51,20 @@ const Cart = () => {
                 </div>
                 <div className="cart-item-list">
                   {cart.map(item => (
-                    <div key={item.id} className="cart-item">
-                      <div className="cart-item-icon">📚</div>
+                    <div key={item.cartId} className="cart-item">
+                      <div className="cart-item-icon">{item.type === 'accessory' ? '🛍️' : '📚'}</div>
                       <div className="cart-item-info">
                         <span className="cart-item-name">{item.name}</span>
-                        <span className="cart-item-class">{item.classroomName}</span>
+                        <span className="cart-item-class">
+                          {item.type === 'accessory'
+                            ? <span style={{ color: 'var(--primary)', fontWeight: 600 }}>Accessoire</span>
+                            : item.classroomName}
+                        </span>
                       </div>
                       <span className="cart-item-price">
                         {parseFloat(item.price).toLocaleString('fr-FR')} XAF
                       </span>
-                      <button className="cart-item-remove" onClick={() => removeItem(item.id)} title={t('cart.remove')}>✕</button>
+                      <button className="cart-item-remove" onClick={() => removeItem(item.cartId)} title={t('cart.remove')}>✕</button>
                     </div>
                   ))}
                 </div>

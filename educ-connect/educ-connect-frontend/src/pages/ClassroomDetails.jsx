@@ -31,7 +31,7 @@ const ClassroomDetails = () => {
   );
 
   const total = classroom.supplies?.reduce((s, sup) => s + parseFloat(sup.price || 0), 0) ?? 0;
-  const cartIds = new Set(cart.map(i => i.id));
+  const cartIds = new Set(cart.filter(i => i.type === 'supply' || !i.type).map(i => i.id));
 
   const handlePrint = () => {
     const w = window.open('', '_blank');

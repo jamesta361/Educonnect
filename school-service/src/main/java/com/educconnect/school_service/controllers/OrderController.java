@@ -1,7 +1,9 @@
 package com.educconnect.school_service.controllers;
 
+import com.educconnect.school_service.entities.Accessory;
 import com.educconnect.school_service.entities.Order;
 import com.educconnect.school_service.entities.Supply;
+import com.educconnect.school_service.repositories.AccessoryRepository;
 import com.educconnect.school_service.repositories.OrderRepository;
 import com.educconnect.school_service.repositories.SupplyRepository;
 import org.springframework.http.ResponseEntity;
@@ -10,6 +12,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
@@ -17,35 +20,44 @@ import java.util.Map;
 @RequestMapping("/api/orders")
 public class OrderController {
 
-    private final OrderRepository orderRepository;
-    private final SupplyRepository supplyRepository;
+    private final OrderRepository    orderRepository;
+    private final SupplyRepository   supplyRepository;
+    private final AccessoryRepository accessoryRepository;
 
-    public OrderController(OrderRepository orderRepository, SupplyRepository supplyRepository) {
-        this.orderRepository = orderRepository;
-        this.supplyRepository = supplyRepository;
+    public OrderController(OrderRepository orderRepository, SupplyRepository supplyRepository,
+                           AccessoryRepository accessoryRepository) {
+        this.orderRepository     = orderRepository;
+        this.supplyRepository    = supplyRepository;
+        this.accessoryRepository = accessoryRepository;
     }
 
     @PostMapping
     public ResponseEntity<?> createOrder(@RequestBody OrderRequest req, Authentication auth) {
-        if (req.supplyIds() == null || req.supplyIds().isEmpty()) {
-            return ResponseEntity.badRequest().body(Map.of("error", "La liste de fournitures est vide"));
+        boolean hasSupplies    = req.supplyIds()    != null && !req.supplyIds().isEmpty();
+        boolean hasAccessories = req.accessoryIds() != null && !req.accessoryIds().isEmpty();
+
+        if (!hasSupplies && !hasAccessories) {
+            return ResponseEntity.badRequest().body(Map.of("error", "Le panier est vide"));
         }
-        // Email toujours depuis le JWT, jamais depuis le body (prévient le hijacking de compte)
+
         String userEmail = auth.getName();
 
-        List<Supply> supplies = supplyRepository.findAllById(req.supplyIds());
-        if (supplies.isEmpty()) {
-            return ResponseEntity.badRequest().body(Map.of("error", "Aucune fourniture trouvée"));
-        }
+        List<Supply> supplies = hasSupplies
+            ? supplyRepository.findAllById(req.supplyIds())
+            : new ArrayList<>();
 
-        BigDecimal total = supplies.stream()
-            .map(Supply::getPrice)
-            .filter(p -> p != null)
-            .reduce(BigDecimal.ZERO, BigDecimal::add);
+        List<Accessory> accessories = hasAccessories
+            ? accessoryRepository.findAllById(req.accessoryIds())
+            : new ArrayList<>();
+
+        BigDecimal total = BigDecimal.ZERO;
+        for (Supply s : supplies)     if (s.getPrice() != null) total = total.add(s.getPrice());
+        for (Accessory a : accessories) if (a.getPrice() != null) total = total.add(a.getPrice());
 
         Order order = new Order();
         order.setUserEmail(userEmail);
         order.setSupplies(supplies);
+        order.setAccessories(accessories);
         order.setTotalPrice(total);
         order.setOrderDate(LocalDateTime.now());
         order.setStatus("PENDING");
@@ -54,13 +66,12 @@ public class OrderController {
         Order saved = orderRepository.save(order);
 
         return ResponseEntity.ok(Map.of(
-            "id", saved.getId(),
-            "userEmail", saved.getUserEmail(),
-            "totalPrice", saved.getTotalPrice(),
-            "itemCount", supplies.size(),
-            "status", saved.getStatus(),
-            "orderDate", saved.getOrderDate().toString(),
-            "message", "Commande enregistrée avec succès"
+            "id",            saved.getId(),
+            "totalPrice",    saved.getTotalPrice(),
+            "itemCount",     supplies.size() + accessories.size(),
+            "status",        saved.getStatus(),
+            "orderDate",     saved.getOrderDate().toString(),
+            "message",       "Commande enregistrée avec succès"
         ));
     }
 
@@ -69,7 +80,6 @@ public class OrderController {
         return ResponseEntity.ok(orderRepository.findAll());
     }
 
-    // Retourne uniquement les commandes de l'utilisateur authentifié (plus d'IDOR)
     @GetMapping("/my")
     public ResponseEntity<List<Order>> getMyOrders(Authentication auth) {
         return ResponseEntity.ok(orderRepository.findByUserEmail(auth.getName()));
@@ -88,5 +98,10 @@ public class OrderController {
         }).orElse(ResponseEntity.notFound().build());
     }
 
-    record OrderRequest(List<Long> supplyIds, BigDecimal totalAmount, String paymentReference) {}
+    record OrderRequest(
+        List<Long> supplyIds,
+        List<Long> accessoryIds,
+        BigDecimal totalAmount,
+        String paymentReference
+    ) {}
 }

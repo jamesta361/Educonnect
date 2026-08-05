@@ -101,6 +101,26 @@ const Dashboard = () => {
           <div className="stat-card"><span className="stat-n">{stats.classes}</span><span className="stat-l">{t('dashboard.stat_classes')}</span></div>
         </div>
 
+        {/* Bannière boutique accessoires */}
+        <div
+          style={{
+            background: 'linear-gradient(135deg, #2563eb 0%, #7c3aed 100%)',
+            borderRadius: 14, padding: '1.1rem 1.5rem',
+            display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap',
+            gap: '0.75rem', marginBottom: '1rem', cursor: 'pointer',
+          }}
+          onClick={() => navigate('/accessories')}
+          role="button"
+        >
+          <div style={{ color: '#fff' }}>
+            <div style={{ fontWeight: 800, fontSize: '1rem', marginBottom: 2 }}>🛍️ Boutique EducConnect</div>
+            <div style={{ fontSize: '0.82rem', opacity: 0.85 }}>Gourdes, sacs à dos, calculatrices, tenues scolaires…</div>
+          </div>
+          <span style={{ background: 'rgba(255,255,255,.2)', color: '#fff', padding: '0.4rem 1rem', borderRadius: 8, fontWeight: 700, fontSize: '0.85rem', whiteSpace: 'nowrap' }}>
+            Découvrir →
+          </span>
+        </div>
+
         {/* Barre de recherche + filtres */}
         <div className="search-bar-row">
           <div className="search-input-wrap">
