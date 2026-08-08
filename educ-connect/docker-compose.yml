@@ -1,21 +1,13 @@
-services:
-  # 1. Base de données Géospatiale principale (PostgreSQL + PostGIS)
-  # Utilisée par Keycloak (IAM)
-  db-postgis:
-    image: postgis/postgis:15-3.3
-    container_name: educ_connect_db
-    restart: always
-    environment:
-      POSTGRES_USER: admin
-      POSTGRES_PASSWORD: educ_password_2026
-      POSTGRES_DB: educ_connect_db
-    ports:
-      - "5432:5432"
-    volumes:
-      - postgres_data:/var/lib/postgresql/data
+# =============================================================================
+# EducConnect — Stack Docker (BACKEND réel Spring Boot + PostgreSQL/PostGIS)
+# =============================================================================
+# Le backend gère lui-même l'auth (JWT), donc Keycloak n'est PAS requis.
+# Pour lancer :  cp .env.example .env  &&  docker compose up --build
+# Le frontend (Vite) se lance séparément : cd educ-connect-frontend && npm run dev
+# =============================================================================
 
-  # 2. Base de données du school-service (PostGIS pour la géolocalisation)
-  # Correspond EXACTEMENT à ce qu'attend application.properties (port 5433)
+services:
+  # 1. Base de données du school-service (PostGIS pour la géolocalisation)
   db-school:
     image: postgis/postgis:15-3.3
     container_name: school_service_db
@@ -28,8 +20,13 @@ services:
       - "5433:5432"
     volumes:
       - school_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U admin -d school_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
 
-  # 3. Interface pgAdmin (optionnel)
+  # 2. pgAdmin (optionnel, pour inspecter la BDD)
   pgadmin:
     image: dpage/pgadmin4
     container_name: educ_connect_pgadmin
@@ -39,36 +36,12 @@ services:
     ports:
       - "5050:80"
     depends_on:
-      - db-postgis
       - db-school
 
-  # 4. Keycloak (IAM) — utilise db-postgis
-  keycloak:
-    image: quay.io/keycloak/keycloak:24.0.0
-    container_name: educ_connect_auth
-    command: start-dev
-    environment:
-      KC_HOSTNAME: localhost
-      KC_HOSTNAME_STRICT: "false"
-      KC_HTTP_ENABLED: "true"
-      KEYCLOAK_ADMIN: admin
-      KEYCLOAK_ADMIN_PASSWORD: admin_password_2026
-      KC_DB: postgres
-      KC_DB_URL: jdbc:postgresql://db-postgis:5432/educ_connect_db
-      KC_DB_USERNAME: admin
-      KC_DB_PASSWORD: educ_password_2026
-    ports:
-      - "8080:8080"
-    depends_on:
-      - db-postgis
-
-  # 5. Backend Spring Boot (school-service)
-  # SECU-5 : aucun secret en clair ici. Ils sont injectés via `environment:` depuis
-  # le shell hôte (export JWT_SECRET=... avant `docker compose up`) ou un fichier .env
-  # NON versionné (voir .env.example). Les valeurs par défaut ci-dessous sont des placeholders.
+  # 3. Backend Spring Boot (school-service) — construit depuis school-service/
   school-service:
     build:
-      context: ../../school-service
+      context: ../school-service
       dockerfile: Dockerfile
     container_name: school_service_backend
     restart: always
@@ -95,8 +68,27 @@ services:
     ports:
       - "8081:8081"
     depends_on:
-      - db-school
+      db-school:
+        condition: service_healthy
+
+  # ---------------------------------------------------------------------------
+  # Keycloak (DÉSACTIVÉ — le backend utilise sa propre auth JWT).
+  # Décommenter seulement si vous ajoutez une intégration Keycloak côté app.
+  # keycloak:
+  #   image: quay.io/keycloak/keycloak:24.0.0
+  #   command: start-dev
+  #   environment:
+  #     KC_BOOTSTRAP_ADMIN_USERNAME: admin
+  #     KC_BOOTSTRAP_ADMIN_PASSWORD: admin_password_2026
+  #     KC_DB: postgres
+  #     KC_DB_URL: jdbc:postgresql://db-school:5432/school_db
+  #     KC_DB_USERNAME: admin
+  #     KC_DB_PASSWORD: password123
+  #   ports:
+  #     - "8080:8080"
+  #   depends_on:
+  #     - db-school
+  # ---------------------------------------------------------------------------
 
 volumes:
-  postgres_data:
   school_data:
