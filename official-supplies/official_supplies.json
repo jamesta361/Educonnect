@@ -1,0 +1,2496 @@
+{
+  "source": "MINESEC / MINEDUB (PDFs officiels scannés, OCR tesseract)",
+  "generated_by": "parse_official_supplies.py",
+  "warning": "OCR imparfait — vérifier avant import",
+  "documents": [
+    {
+      "file": "mat",
+      "ocr_lines": 496,
+      "candidate_titles": 336
+    },
+    {
+      "file": "esgf",
+      "ocr_lines": 251,
+      "candidate_titles": 173
+    },
+    {
+      "file": "secgen",
+      "ocr_lines": 159,
+      "candidate_titles": 109
+    }
+  ],
+  "items": [
+    {
+      "source_doc": "mat",
+      "raw_ocr": "===== mat_page-1.png ====="
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "Republic of Cameroon"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "Peace - Work - Fatherland"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "XEKAKRT"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "Paix- Travail - Patrie"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "EREKXEX"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "Ministry of Secondary Education"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "RCE SE"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "ÉFTESS]"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "\" 1 : LL —__—_—— ©"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "NATIONAL COUNCIL FOR THE APPROVAL OF TEXTBOOKS AND DIDACTIC MATERIAL"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "N°: oË 2, À Yaoundé, le 1 9 HAI 2071"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "LISTE DES MATERIELS DIDACTIQUES"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "INSPECTIONS DISCIPLINES __ MATERIELS DIDACTIQUES OBSERVATIONS"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "Adverbs charts"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "Bilingual dictionnartes"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "Car rental brochures"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "Celebrity photos"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "| Charts and models"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "clocks"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "Family trees L"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "Fruits and vegetables"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "Hotel pamphlets"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "ANGLAIS Dnages ;"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "BILINGUISME | Maps (world, country, street, train, subway)"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "FRENCH Menus (eat-in and take-out)"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "Mindmapps"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "| Monolingual dictionnaries"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "| Movie/concert schedules"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "_Postit notes _"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "Prepositions charts LL"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "Property advertisements"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "Table of Irregular verbs"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "| Textes ou des tableaux"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "Train/subway/bus timetables"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "===== mat_page-2.png ====="
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "INSPECTIONS"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "DISCIPLINES"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "MATERIELS DIDACTIQUES"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "OBSERVATIONS"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "Videos"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "Weather reports"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "| Word building prefixtroot+sufix"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "SCIENCES HUMAINES"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "GEOGRAPHIE"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "_[)_ Globe terrestre"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "| 2) _Mappe monde et planisshère"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "| 3) Cartes thématiques murales"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "- cartes physiques : Relief, Climats, Végétation,"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "Hydrographie, Pédologie ;"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "— cartes humaines : Peuplement et groupes humains,"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "densités, migrations, villes :"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "— cartes économiques : Agriculture, ressources"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "énergétiques et minières, Industries, Transports et voies"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "de communication, échanges Tourisme ;"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "+ Afrique"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "— cartes physiques : Relief, Climats, Végétation,"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "Hydrographie, Pédologie ;"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "— cartes humaines : Peuplement et groupes humains,"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "densités, migrations, villes :"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "— cartes économiques : Agriculture, ressources"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "énergétiques et minières, Industries, Transports et voies"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "de communication, échanges Tourisme ;"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "À fournir par"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "l'établissement"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "4) Papier millimétré (canson) pour travaux pratiques,"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "À acquérir par l'élève"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "GEOGRAPHY"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "1- Atlases : Cameroon, Africa and the World"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "2- Maps : Cameroon, Africa and the World"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "3- Energy powered Globes"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "4-_ Chart representations : diagrans, tables end grphs. e.g"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "- __ Hydrological (hydrological cycle, storm hydrographs),"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "fluvial (river profile and associated features) and"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "geopmorphic processes ;"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "-__ Bio-geographic zones (soil profiles, food chains and EE"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "webs, nuitirient cycling, vegetation transect etc.) #"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "To be provided by the"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "School"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "# ST DS"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "Pr EMMGL: ES"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "Fr # S"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "PP e no"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "===== mat_page-3.png ====="
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "INSPECTIONS"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "DISCIPLINES"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "MATERIELS DIDACTIQUES"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "OBSERVATIONS"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "- Dynamics in population (bar graphs on climate and"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "population pyramids, line graps on historical evolution of"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "population, pie charts on th proportion of gases in the"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "atmosphere, etcà and economic activities (agricultural and"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "industrial systems"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "SH (suite)"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "GEOGRAPHY"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "5- Laboratory equipment: compass, Munseil colour charts, rock"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "and soil samples, carvings representing forms of the Earth,"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "etc."
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "6- Globe kits on weather observation: pluviometers, hygrometers |"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "for recording humidity, thermometers for recording"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "temperature, sunshine recorder, barometers, ètc."
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "7- Pictures: sites destroyed by tecfonic movements, various"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "ecosystems and biomes, touristic altractions, agricultural and"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "industrial processes and svstems, transport network and"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "systems; environmental hazards as in pollution, deforestation,"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "soil erosion, flooding, etc"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "8- Multimedia research equipment"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "To be provided by the"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "School"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "ORIENTATION ET VIE"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "SCOLAIRES"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "O.VS (suite)"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "E.P.S"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "]- Manuel scolaire"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "2- Planches pédagogiques h"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "13-_ Retro-projecteur |"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "4- Radio"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "S- Haies |"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "6: Cerceaux"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "|7-_ Cordes à sauter"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "8- Échelles À fournir par"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "9- Chasubles"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "10- Sitflets ni"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "11- Chronomètres LÉ re S"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "12- Claquoir ee QT N"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "15- Mousses de saut en haureur"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "l'établissement"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "16- Montants pour le saut en hauteur LV. (Me. SF"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "STE A"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "===== mat_page-4.png ====="
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "[ INSPECTIONS DISCIPLINES MATERIELS DIDACTIQUES OBSERVATIONS"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "17- Barre transversale ou corde élastique pour saut en hauteur"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "18- Ballons de football"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "[19- Ballons de handball"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "(20- Ballons de Volleyball"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "(21- Ballons de basketball"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "22- Bâtons"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "23- Quintémètre"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "[24- Pompe à ballons"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "125- Chaux pour matérialisation des aires de jeux"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "26- Fiches individuelles de suivi de la pédagogie et de la discipline"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "27- Tenue d’Éducation physique et Sportive |"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "28- Cahier d'Education physique ei Sportive À acquérir par l'élève"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "29- Manuel scolaire"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "TRAVAIL MANUEL AJ DESSIN"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "l-_ Crayons ordinaire"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "2- Crayons de couleur"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "3- Feutres"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "4-_ Papier cal"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "apier calque À fournir par"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "5- Papier canson D ."
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "27\" 2P l'établissement"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "6-_ Papier carbone"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "7-_Gommes"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "8- Livre de dessin |"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "|____9- Crayons ordinaires"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "I/ ARTISANAT 10- Crayons de couleur 7"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "11- Gommes À acquérir par l'élève"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "B/PEINTURE"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "l- Pinceaux L"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "[___2- Gouaches _"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "| 3- Gommes"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "eme À fournir par"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "4- Peinture à huile 2 ."
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "l'établissement"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": ". 5- Toile"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "O.V.S t ="
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "(suite) 6- Chevalet"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "2 _ 7-_ Livres pour peinture ‘ LS | 1 L"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "LS CCONOETNY €"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "Et S2%"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "===== mat_page-5.png ====="
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "INSPECTIONS DISCIPLINES D. MATERIELS DIDACTIQUES OBSERVATIONS"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "j___8- Diluant"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "9- Crayons ordinaires"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "— FES _— _ cons. À acguérir par l'élève"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "C/ VANNERIE"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "1- Rotin"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "2- Chalumeaux À fournir par"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "L_ 3- Petits cious l'établissement"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "4 Couteaux —"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "l- Machettes"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "2- Pelles _."
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "3- Pioches"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "4- Houes"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "5- Brouettes"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "6- Sceaux _"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "7- AITOsoirs"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "—+ Petits sachets noirs À fournir par"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "9- Gants l'établissement"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "IT AGRICULTURE [7 10- Bottes"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "t1- Sécateurs"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "12- Brosses"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "| 13- Raclettes"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "| 14- Serpillères"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "15- Désinfectant"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "16- Tuyaux d'arrosage — |"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "17- Bottes : .. un"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "L8- Combaahon À acquérir par l'élève"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "1-_Mètre (pour mesure) Le LE Che tt —"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "2- Crayons ordinaires AS) |"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "UV MENUISERIE 3-_Gommes CIN | 4 fournir par"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "O.VS (suite)"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "—— —_—_—— © —_—_—"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "L___s- Clous"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "4- Planches"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "6- Raboteuses"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "l'établissement"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "—_ ki"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "===== mat_page-6.png ====="
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "[ __ INSPECTIONS DISCIPLINES MATERIELS DIDACTIQUES OBSERVATIONS ]"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "1-_ Lisseuse"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "8- Scie"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "[ 9- Équerre"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "10- Arrache-clous"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "11- Marteaux nn"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "i2- Casque"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "13- Combinaison"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "14- Lunettes de protection _ |A acquérir par l'élève"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "| 15- Masques D"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "IV/ TRAVAUX F- | PET À fournir par En"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "D'AMENAGEMENT 3. Pet = - - l'établissement"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "etit moule pour parpaings de décoration"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "1-_ Câbles électriques"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "V/TRAVAUX 2- Tournevis À fournir par"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "D'ENTRETIEN | _3- interrupteurs l'établissement"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "4-_ Ampoules"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "MANUAL LABOUR"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "AIDRAWING = ="
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "1-_ Pencils"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "2-_ Colour penciis"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "T— 3- Felt-tipped pen To be provided by the"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "4-_ Tracing paper School"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "5-_Ccardboard paper"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "6- Eraser"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "ARTS AND CRAFT |——Drttie 2O0k —"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "9. Colourpendis = To be acquired by the"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "10- Eraser ER Siudents"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "B/ PAINTING PASS \\ |"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "_ RTS"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "O.VS (suite) D pus . f/ EFA CA 1] To be provided by the"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "3. Eraser D ONRE ES School /"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "4: Oil paint | 7 El."
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "===== mat_page-7.png ====="
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "INSPECTIONS DISCIPLINES MATERIELS DIDACTIQUES OBSERVATIONS"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "___s- Canvas"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "[ = Easel"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "- Painting book"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "il 5 Diluent"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "9- Pencil"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "10- pencils To be acquired by the |"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "11- Eraser Students"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "C/ WEAVING"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "1- Rattan"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "| ___2- blowtorch"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "3- Nails"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "— 4 Knite u"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "1- Cuilass"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "2. Spade |"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "3- pickaxe |"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "4-_ Hoe |"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "a 5- _Wheelbarrow"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "6- Stamp"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "En 7-_ Watering can"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "8- Polythene bags To be provided by the"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "9- Glove School"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "IT/ AGRICULTURE ——— ———"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "10- Boot"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "11- Secateurs or pair of prunning shears"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "12- Brush"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "13- Squeegee"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "|___14- Floor cioth or mop"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "15- Disinfectant ns"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "16- Pipes Pare"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "O.V.S (suite) |__17- Boot 2 SARL RD L _ To be acquired bythe |"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "VS (suite 18- overalls + 4 RE | Srudents"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "1-_ Meter (to measure) Te"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "| — Lo Né Fe =” mil |"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "UV CAPENTRY 2-_ Pencils ES To be provided by the"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "— 1 37 raser PEYRE Jef] | School"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "===== mat_page-8.png ====="
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "EE INSPECTIONS DISCIPLINES MATERIELS DIDACTIQUES OBSERVATIONS"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "4-_ Piank _"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "5-_Nails"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "6-_ Pianer machine _"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "7-_ Disk machine _"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "8- Saw"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "| 9- Set square"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "10- CJaw hammer"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "1l- Hammer _"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "12- Helmet"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "13- overalls"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "| ___ 14- Protective glasses Fa aoquirel by the"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "L 1S- Mask"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "l- Rake ;"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "IV/ LANDSCAPING 2- Pair of prunning shears or secateurs er rovided By the"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "= 3- Mold _"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "l- Cable (electrical)"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "2- Screwdriver nn To be provided by the"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "V/ MAINTENANCE | ___3- Switch School"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "4 Bulb_ ["
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "1- School manual"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "| ___2- Pedagogic chart __"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "|___3- Retro-projector"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "4-_ Sound system"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "5- Hurdles _"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "— — PHYSICAL À ses To be provided by 1}"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "EDUCATION AND ____7-_ Jumping ropes __}To be provided by the"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "SPORTS 8-_ Ladder for coordination exercises PE school"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "9-_ Casual wear 4 ="
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "10- Whistles"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "| ___11- Stop watch or Timmer"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "| ____12- Clapper board L"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "1_13- Shotputimplement"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "| 14- Gymnastic mats"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "O.V.S (suite et fin)"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "===== mat_page-9.png ====="
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "INSPECTIONS DISCIPLINES MATERIELS DIDACTIQUES | OBSERVATIONS"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "15- High jump mats |"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "16- Uprights for high jump"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "17- Cross bar or elastis ropes for high jump"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "18- Football"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "|____19- Handball"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "29- Volleyball"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "21- Basketball"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "22- Staff (stick) EL"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "UT 23- Measuring tape (quintessence)"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "24- Air pump inflator"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "|__ 25- White paint to mark playground"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "26- Individual forms for pedagogic follow up and discipline"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "27- Physical Education and Sports wear"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "28- Physical Education and Sports exercises books"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "29- School manual"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "Siudents"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "— To be acquired by the /"
+    },
+    {
+      "source_doc": "mat",
+      "raw_ocr": "Yaoundé, le 19 MAI 2071"
+    },
+    {
+      "source_doc": "esgf",
+      "raw_ocr": "===== esgf_page-1.png ====="
+    },
+    {
+      "source_doc": "esgf",
+      "raw_ocr": "Paix-Travail-Patrie"
+    },
+    {
+      "source_doc": "esgf",
+      "raw_ocr": "RAR AA HACK AK"
+    },
+    {
+      "source_doc": "esgf",
+      "raw_ocr": "KR AAA HOHHHK"
+    },
+    {
+      "source_doc": "esgf",
+      "raw_ocr": "REPUBLIC OF CAMEROON"
+    },
+    {
+      "source_doc": "esgf",
+      "raw_ocr": "Peace-Work-Fatherland"
+    },
+    {
+      "source_doc": "esgf",
+      "raw_ocr": "ke ke 2H fe ke ke fe"
+    },
+    {
+      "source_doc": "esgf",
+      "raw_ocr": "MINISTRY OF SECONDARY EDUCATION"
+    },
+    {
+      "source_doc": "esgf",
+      "raw_ocr": "RCE EE CEE TES"
+    },
+    {
+      "source_doc": "esgf",
+      "raw_ocr": "0 1 JUIN 2073"
+    },
+    {
+      "source_doc": "esgf",
+      "raw_ocr": "nos nnnnn sonne seu"
+    },
+    {
+      "source_doc": "esgf",
+      "raw_ocr": "Yaoundé, le"
+    },
+    {
+      "source_doc": "esgf",
+      "raw_ocr": "LISTE OFFICIELLE DES MANUELS SCOLAIRES"
+    },
+    {
+      "source_doc": "esgf",
+      "raw_ocr": "Année 2023/2024"
+    },
+    {
+      "source_doc": "esgf",
+      "raw_ocr": "ENSEIGNEMENT SECONDAIRE GENERAL (PREMIER ET SECOND CVCLES)"
+    },
+    {
+      "source_doc": "esgf",
+      "raw_ocr": "NB : Seuls les manuels inscrits sur les listes officielles, dûment revêtues du sceau de /’"
+    },
+    {
+      "source_doc": "esgf",
+      "raw_ocr": "Sont exigibles aux élèves dans tous les établissements scolaires d’Enseignement public et privé,"
+    },
+    {
+      "source_doc": "esgf",
+      "raw_ocr": "Etat et signées du Ministre des Enseignements Secondaires,"
+    },
+    {
+      "source_doc": "esgf",
+      "raw_ocr": "sur l’ensemble du territoire national."
+    },
+    {
+      "source_doc": "esgf",
+      "raw_ocr": "CLASSES MATIERES TITRES AUTEUR(S) EDITEURS PRIX"
+    },
+    {
+      "source_doc": "esgf",
+      "raw_ocr": "LANGUE FRANCAISE L’Excellence en Français 6° Joseph Nanfah et autres NMI 3500"
+    },
+    {
+      "source_doc": "esgf",
+      "raw_ocr": "LITTERATURE Les Chants de la Forêt Lucien Anya Noa AFREDIT 1500"
+    },
+    {
+      "source_doc": "esgf",
+      "raw_ocr": "Les Bimanes Séverin Cécil Abega EDICEF 2000"
+    },
+    {
+      "source_doc": "esgf",
+      "raw_ocr": "ANGLAIS Interactions in English Michael Nama CAMBRIDGE 3400"
+    },
+    {
+      "source_doc": "esgf",
+      "raw_ocr": "LATIN Latina Lingua 6ème/5ème Atangana et Muhangi D. and L. 4500"
+    },
+    {
+      "source_doc": "esgf",
+      "raw_ocr": "HISTOIRE Histoire 6°\"°/5ème Jean-Paul Mbenda AFREDIT 4000"
+    },
+    {
+      "source_doc": "esgf",
+      "raw_ocr": "EDUCATION A LA CITOYENNETE Education à la citoyenneté ee LP Er Zozime T. et autres MONDOUX 2800"
+    },
+    {
+      "source_doc": "esgf",
+      "raw_ocr": "ART Connaissance et pratiqu & LOEe -7 “Fa Tsimi et autres Nouveaux 3700"
+    },
+    {
+      "source_doc": "esgf",
+      "raw_ocr": "musique 6è\"°/5ème 4 A SEE Classiques"
+    },
+    {
+      "source_doc": "esgf",
+      "raw_ocr": "MATHEMATIQUES Collection Périmètre |] *[ * LËE ÿ “a Feb etlhutres NATHAN 4000 Le"
+    },
+    {
+      "source_doc": "esgf",
+      "raw_ocr": "À à À FE 8)"
+    },
+    {
+      "source_doc": "esgf",
+      "raw_ocr": "re eZ"
+    },
+    {
+      "source_doc": "esgf",
+      "raw_ocr": "of ae"
+    },
+    {
+      "source_doc": "esgf",
+      "raw_ocr": "RSS De ESA"
+    },
+    {
+      "source_doc": "esgf",
+      "raw_ocr": "gere"
+    },
+    {
+      "source_doc": "esgf",
+      "raw_ocr": "===== esgf_page-2.png ====="
+    },
+    {
+      "source_doc": "esgf",
+      "raw_ocr": "SCIENCES L'Excellence en Sciences Charles Ebang Ehole et autres NMI 4200"
+    },
+    {
+      "source_doc": "esgf",
+      "raw_ocr": "INFORMATIQUE Les Conquérants en Informatique Modeste Nkuitchet MASSEU 3000"
+    },
+    {
+      "source_doc": "esgf",
+      "raw_ocr": "CLASSES MATIERES TITRES AUTEUR(S) EDITEURS PRIX"
+    },
+    {
+      "source_doc": "esgf",
+      "raw_ocr": "LANGUE FRANCAISE L’Excellence en Français 5ève Joseph Nanfah et autres NMI 3500"
+    },
+    {
+      "source_doc": "esgf",
+      "raw_ocr": "LITTERATURE L’Arbre Fétiche Jean Pliya CLE 2000"
+    },
+    {
+      "source_doc": "esgf",
+      "raw_ocr": "La belle histoire de Leuk-le-lièvre L.C. Senghor et A. Sadiji EDICEF/NEA 2000"
+    },
+    {
+      "source_doc": "esgf",
+      "raw_ocr": "ANGLAIS Interactions in English Michael Nama CAMBRIDGE 3400"
+    },
+    {
+      "source_doc": "esgf",
+      "raw_ocr": "HISTOIRE Histoire 6°\"e/5ème Jean-Paul Mbenda AFREDIT 4000"
+    },
+    {
+      "source_doc": "esgf",
+      "raw_ocr": "EDUCATION A LA CITOYENNETE Education à la citoyenneté 6è\"e/5ème Alphonse Zozime T. et autres MONDOUX 2800"
+    },
+    {
+      "source_doc": "esgf",
+      "raw_ocr": "ART Connaissance et pratique de la Eloundou Tsimi et autres Nouveaux 3700"
+    },
+    {
+      "source_doc": "esgf",
+      "raw_ocr": "musique 6°\"e/5ème Classiques"
+    },
+    {
+      "source_doc": "esgf",
+      "raw_ocr": "MATHEMATIQUES Collection Cargo Walter Paul Komo et autres Hachette 4500"
+    },
+    {
+      "source_doc": "esgf",
+      "raw_ocr": "SCIENCES L’Excellence en Sciences Charles Ebang et autres NMI 4000"
+    },
+    {
+      "source_doc": "esgf",
+      "raw_ocr": "INFORMATIQUE Les Conquérants en nformatique Modeste Nkuitchet MASSEU 3500"
+    },
+    {
+      "source_doc": "esgf",
+      "raw_ocr": "CLASSE MATIERE TITRE AUTEUR(S) EDITEUR PRIX"
+    },
+    {
+      "source_doc": "esgf",
+      "raw_ocr": "LANGUE FRANCAISE L’Excellence en Français 4ème Joseph NANFAH et autres NMI 4000"
+    },
+    {
+      "source_doc": "esgf",
+      "raw_ocr": "LITTERATURE Trois prétendants, un mari Guillaume Oyono Mbia CLE 2500"
+    },
+    {
+      "source_doc": "esgf",
+      "raw_ocr": "Père inconnu Pabe Mongo EDICEF/NEA 2000"
+    },
+    {
+      "source_doc": "esgf",
+      "raw_ocr": "ANGLAIS Interactions in English Michael Nama CAMBRIDGE 3600"
+    },
+    {
+      "source_doc": "esgf",
+      "raw_ocr": "LATIN Latina Lingua 4è /3è J.C. Atangana et Muhangi D&L 5000"
+    },
+    {
+      "source_doc": "esgf",
+      "raw_ocr": "gère AE et 3ème année ENS Technique"
+    },
+    {
+      "source_doc": "esgf",
+      "raw_ocr": "3ème 4ème années ENS. rechiqueE N"
+    },
+    {
+      "source_doc": "esgf",
+      "raw_ocr": "EDUCATION A LA CITOYENNETE"
+    },
+    {
+      "source_doc": "esgf",
+      "raw_ocr": "MONDOUX 3500"
+    },
+    {
+      "source_doc": "esgf",
+      "raw_ocr": "Education à la citoyenneté 4 4 *Q"
+    },
+    {
+      "source_doc": "esgf",
+      "raw_ocr": "3°me 4ème années ENS. Techdique"
+    },
+    {
+      "source_doc": "esgf",
+      "raw_ocr": "===== esgf_page-3.png ====="
+    },
+    {
+      "source_doc": "esgf",
+      "raw_ocr": "D? IHR und WIR Plus 1 (Allemand) Moussa Anouma et autres"
+    },
+    {
+      "source_doc": "esgf",
+      "raw_ocr": "LANGUES ETRANGERES"
+    },
+    {
+      "source_doc": "esgf",
+      "raw_ocr": "HUEBER | 4950 |"
+    },
+    {
+      "source_doc": "esgf",
+      "raw_ocr": "Nueva Didactica del Español | Habissou Bidoung et autres HABIBI 4900"
+    },
+    {
+      "source_doc": "esgf",
+      "raw_ocr": "(une langue au choix) Didactica del’Italiano Mathias H. Bikitik L'Harmattan 3000"
+    },
+    {
+      "source_doc": "esgf",
+      "raw_ocr": "MATHEMATIQUES Mathématiques Sans Complexe Komo et autres Belles Lettres 4000"
+    },
+    {
+      "source_doc": "esgf",
+      "raw_ocr": "SVT L'Excellence en SVTEHB Ebang Ehole et autres NMI 4000"
+    },
+    {
+      "source_doc": "esgf",
+      "raw_ocr": "PHYSIQUE, CHIMIE, TECHNOLOGIE Physique, Chimie, Technologie S. Tchana TINCYD 4750"
+    },
+    {
+      "source_doc": "esgf",
+      "raw_ocr": "INFORMATIQUE Emergeons en Informatique 4è\"e/3ème Florent Nguegui MONDOUX 3300"
+    },
+    {
+      "source_doc": "esgf",
+      "raw_ocr": "CLASSES MATIERES TITRES AUTEUR(S) EDITEURS PRIX"
+    },
+    {
+      "source_doc": "esgf",
+      "raw_ocr": "LANGUE FRANCAISE L’Excellence en Français 3ème Joseph Nanfah et autres NMI 4000"
+    },
+    {
+      "source_doc": "esgf",
+      "raw_ocr": "Petit Jo, enfant des rues Evelyne Mpoudi Ngolle EDICEF 3000 |"
+    },
+    {
+      "source_doc": "esgf",
+      "raw_ocr": "LITTERATURE Andromaque Racine MASSEU 2000 |"
+    },
+    {
+      "source_doc": "esgf",
+      "raw_ocr": "Petites gouttes de chant pour créer René Philombe CLE 2200"
+    },
+    {
+      "source_doc": "esgf",
+      "raw_ocr": "l’homme :"
+    },
+    {
+      "source_doc": "esgf",
+      "raw_ocr": "ANGLAIS Interactions in English Michael Nama CAMBRIDGE 3600"
+    },
+    {
+      "source_doc": "esgf",
+      "raw_ocr": "EDUCATION A LA CITOYENNETE Education à la citoyenneté 4°/3° Kouna Bah et autres MONDOUX 3500"
+    },
+    {
+      "source_doc": "esgf",
+      "raw_ocr": "3ème 4ème années ENS. Technique |"
+    },
+    {
+      "source_doc": "esgf",
+      "raw_ocr": "IHR und WIR Plus 2 (Allemand) Moussa Anouma et autres HUEBER 4950"
+    },
+    {
+      "source_doc": "esgf",
+      "raw_ocr": "LANGUES ETRANGERES Nueva Didactica Del Español II Habissou Bidoung et autres HABIBI ss"
+    },
+    {
+      "source_doc": "esgf",
+      "raw_ocr": "(une Fangue au choix) Didactica Del’Italiano Mathias H. Bikitik L'Harmattan 3500"
+    },
+    {
+      "source_doc": "esgf",
+      "raw_ocr": "MATHEMATIQUES Collection Périmètre LE Se or eapn BE et autres NATHAN 4000"
+    },
+    {
+      "source_doc": "esgf",
+      "raw_ocr": "SCIENCES DE LA VIE ET DE LA TERRE | L’Excellence en SVTEEHE TA w AE Ebène Ehèle et autres NMI 4000"
+    },
+    {
+      "source_doc": "esgf",
+      "raw_ocr": "PHYSIQUE, CHIMIE, TECHNOLOGIE 3 F dé ET L"
+    },
+    {
+      "source_doc": "esgf",
+      "raw_ocr": "Q Physique, Chimie tes | w RÉ ik Fchghe M TINCYD 4950 2"
+    },
+    {
+      "source_doc": "esgf",
+      "raw_ocr": "Neo PSecond le"
+    },
+    {
+      "source_doc": "esgf",
+      "raw_ocr": "More nn 9"
+    },
+    {
+      "source_doc": "esgf",
+      "raw_ocr": "===== esgf_page-4.png ====="
+    },
+    {
+      "source_doc": "esgf",
+      "raw_ocr": "INFORMATIQUE Emergeons en Informatique 4è\"e/3ème Florent Nguegui MONDOUX 3300"
+    },
+    {
+      "source_doc": "esgf",
+      "raw_ocr": "CLASSE MATIERE TITRE AUTEUR(S) EDITEUR PRIX"
+    },
+    {
+      "source_doc": "esgf",
+      "raw_ocr": "PHILOSOPHIE L’Excellence en philosophie Tiako Youadjeu, Miyoupo Sam. NMI 4000"
+    },
+    {
+      "source_doc": "esgf",
+      "raw_ocr": "LANGUE FRANCAISE Langue et Méthode au 21% cycle Lessomo Edene et autres AFRIC'EDUC 5000 |"
+    },
+    {
+      "source_doc": "esgf",
+      "raw_ocr": "Les Tribus de Capitoline P.C. Ombete Bela CLE 3000"
+    },
+    {
+      "source_doc": "esgf",
+      "raw_ocr": "LITTERATURE Nouvelle anthologie africaine Jacques Chevrier Hatier 3000"
+    },
+    {
+      "source_doc": "esgf",
+      "raw_ocr": "Le Misanthrope Molière MASSEU 2000"
+    },
+    {
+      "source_doc": "esgf",
+      "raw_ocr": "ANGLAIS Interactions in English Dorothy Forbin et autres CAMBRIDGE 5000"
+    },
+    {
+      "source_doc": "esgf",
+      "raw_ocr": "” EDUCATION A LA CITOYENNETE Emergeons en Education à la Kouna Bah Jean Didier et autres MONDOUX 3000"
+    },
+    {
+      "source_doc": "esgf",
+      "raw_ocr": "MAS citoyenneté |"
+    },
+    {
+      "source_doc": "esgf",
+      "raw_ocr": "LANGUES ETRANGERES IHR und WIR Plus 3 (Allemand) Moussa Anouma et autres HUEBER 6000"
+    },
+    {
+      "source_doc": "esgf",
+      "raw_ocr": "(une langue au choix pour les Nueva Didactica del Español III Habissou Bidoung et autres HABIBI 4900"
+    },
+    {
+      "source_doc": "esgf",
+      "raw_ocr": "ge MATHEMATIQUES L’Excellence en Mathématiques V. Tegninko Valentin et autres NMI 4500 |"
+    },
+    {
+      "source_doc": "esgf",
+      "raw_ocr": "A etSES | SCIENCES Sciences Fogha, Pouofo et autres CLE 3500"
+    },
+    {
+      "source_doc": "esgf",
+      "raw_ocr": "INFORMATIQUE L’Excellence en Informatique Badane Djonwajar et al. NMI 3100"
+    },
+    {
+      "source_doc": "esgf",
+      "raw_ocr": "MATHEMATIQUES L’Excellence en Mathématiques Tegninko V.,Sienlinou D... NMI 5500"
+    },
+    {
+      "source_doc": "esgf",
+      "raw_ocr": "2nee SVTEEHB SVTEEHB Fogha, Pouofo et autres CLE 5000"
+    },
+    {
+      "source_doc": "esgf",
+      "raw_ocr": "CetE PHYSIQUE, CHIMIE L’Excellence en Physique-Chimie | Ango Yves P., Tagni Jérémie … NMI 6000"
+    },
+    {
+      "source_doc": "esgf",
+      "raw_ocr": "L INFORMATIQUE L’Excellence en Informatique Badane Djonwajar et al. NMI 3100"
+    },
+    {
+      "source_doc": "esgf",
+      "raw_ocr": "2\" AC | ARTS CINEMATOGRAPHIQUES Initiation aux Arts cinématogr KE FALBikoÎ, Basseck Ba Kobhio Terre Africaine 5000"
+    },
+    {
+      "source_doc": "esgf",
+      "raw_ocr": "CLASSES MATIERES TITRES PR Sa ee NN AUTEUR(S) EDITEURS PRIX"
+    },
+    {
+      "source_doc": "esgf",
+      "raw_ocr": "LANGUE FRANCAISE Langue et Méthode au 2 ES ee ere et autres AFRIC'EDUC 5000"
+    },
+    {
+      "source_doc": "esgf",
+      "raw_ocr": "Au Bonheur des Dames [. [es de rs La Mangrove 2900"
+    },
+    {
+      "source_doc": "esgf",
+      "raw_ocr": "in Fr"
+    },
+    {
+      "source_doc": "esgf",
+      "raw_ocr": "\\é 2"
+    },
+    {
+      "source_doc": "esgf",
+      "raw_ocr": "à A D A"
+    },
+    {
+      "source_doc": "esgf",
+      "raw_ocr": "se ES"
+    },
+    {
+      "source_doc": "esgf",
+      "raw_ocr": "===== esgf_page-5.png ====="
+    },
+    {
+      "source_doc": "esgf",
+      "raw_ocr": "LITTERATURE Balafon Engelbert Mveng CLE 1800"
+    },
+    {
+      "source_doc": "esgf",
+      "raw_ocr": "La marmite de Koka Mbala Guy Menga CLE 1500"
+    },
+    {
+      "source_doc": "esgf",
+      "raw_ocr": "PHILOSOPHIE Philosophie. 1°\" littéraires Foumane Josué D. et autres MONDOUX 4500"
+    },
+    {
+      "source_doc": "esgf",
+      "raw_ocr": "1 (manuel) Philosophie 1ères Scientifiques et Foumane Josué D. et autres MONDOUX 3000"
+    },
+    {
+      "source_doc": "esgf",
+      "raw_ocr": "Techniques"
+    },
+    {
+      "source_doc": "esgf",
+      "raw_ocr": "ANGLAIS Interactions in English Dorothy Forbin and others CAMBRIDGE 4500"
+    },
+    {
+      "source_doc": "esgf",
+      "raw_ocr": "EDUCATION A LA CITOYENNETE Education à la citoyenneté 1è'°s Kouna Bah Jean et autres MONDOUX 3000"
+    },
+    {
+      "source_doc": "esgf",
+      "raw_ocr": "LANGUES ETRANGERES Allemand : Deutsch in Africa Ebissemie Marthe ABID 5000"
+    },
+    {
+      "source_doc": "esgf",
+      "raw_ocr": "(une langue au choix pour les Nueva Didactica del Español IV Habissou Bidoung ….. HABIBI 5900"
+    },
+    {
+      "source_doc": "esgf",
+      "raw_ocr": "1ère MATHEMATIQUES Majors en Mathématiques Nkeng Essombo et autres ASVA 3500"
+    },
+    {
+      "source_doc": "esgf",
+      "raw_ocr": "A etSES | SCIENCES SCIENCES Fogha V. J. et autres CLE 5000"
+    },
+    {
+      "source_doc": "esgf",
+      "raw_ocr": "INFORMATIQUE A la conquête de l'Informatique, 1°'° Wambo, Kotto et Temgoua R. LUSTRAL 3400"
+    },
+    {
+      "source_doc": "esgf",
+      "raw_ocr": "ENSG et ENSG Technique"
+    },
+    {
+      "source_doc": "esgf",
+      "raw_ocr": "MATHEMATIQUES L'Excellence en Mathématiques Victor Tegninko et autres NMI 6500"
+    },
+    {
+      "source_doc": "esgf",
+      "raw_ocr": "ï La SVTEEHB L’Excellence en SVTEEHB 1° C,TletE |A. Oumarou Bibi, Ebang Ehole NMI 6500"
+    },
+    {
+      "source_doc": "esgf",
+      "raw_ocr": "CetE PHYSIQUE L’Excellence en Physique 1°'° Cet D Tagni Jérémie, Ango Yves … NMI 5000"
+    },
+    {
+      "source_doc": "esgf",
+      "raw_ocr": "CHIMIE L’Excellence en Chimie Ango Yves, Abega F. et autres NMI 4500"
+    },
+    {
+      "source_doc": "esgf",
+      "raw_ocr": "INFORMATIQUE A la conquête de l'Informatique Wambo, Kotto et Temgoua R. LUSTRAL 3600"
+    },
+    {
+      "source_doc": "esgf",
+      "raw_ocr": "MATHEMATIQUES Mathématiques 1°\"° D et TI Nkeng Essombo et autres CEPER 5500"
+    },
+    {
+      "source_doc": "esgf",
+      "raw_ocr": "1% | SUTEEHB SVTEEHB LEA -Fogha Zaboue, Mbia Ombolo … | CLE 6500"
+    },
+    {
+      "source_doc": "esgf",
+      "raw_ocr": "DetTl | INFORMATIQUE A la conquête de l’Informati Re SA] :MWambo;\\Kotto et Temgoua R. LUSTRAL 3600"
+    },
+    {
+      "source_doc": "esgf",
+      "raw_ocr": "CHIMBE L’Excellence en Chimie EE AE |'Ango yves. Abega F. et autres | NMI 4500"
+    },
+    {
+      "source_doc": "esgf",
+      "raw_ocr": "CLASSES MATIERES TITRES le re AI Rai à ne | AUTEUR(S) EDITEURS PRIX L"
+    },
+    {
+      "source_doc": "esgf",
+      "raw_ocr": "===== esgf_page-6.png ====="
+    },
+    {
+      "source_doc": "esgf",
+      "raw_ocr": "LANGUE FRANCAISE Langue et méthode au 2\" cycle Lessomo Edene et autres AFRIC'EDUC 5000 |"
+    },
+    {
+      "source_doc": "esgf",
+      "raw_ocr": "Capitale de la douleur Paul Eluard Belin-Gallimard | 1600"
+    },
+    {
+      "source_doc": "esgf",
+      "raw_ocr": "LITTERATURE Munyal, les larmes de la patience Djaïli Amadou Amal Proximité 2500"
+    },
+    {
+      "source_doc": "esgf",
+      "raw_ocr": "Ngum a Jemea. La foi inébranlable de David Mbanga Eyombwan CICD 3000"
+    },
+    {
+      "source_doc": "esgf",
+      "raw_ocr": "Rudolf Dualla Manga Bell"
+    },
+    {
+      "source_doc": "esgf",
+      "raw_ocr": "ANGLAIS Interaction in English Dorothy Forbin and others CAMBRIDGE 5000"
+    },
+    {
+      "source_doc": "esgf",
+      "raw_ocr": "EDUCATION A LA CITOYENNETE Emergeons en Education à la Kouna Bah Jean D. et autres MONDOUX 3900"
+    },
+    {
+      "source_doc": "esgf",
+      "raw_ocr": "citoyenneté"
+    },
+    {
+      "source_doc": "esgf",
+      "raw_ocr": "LANGUES ETRANGERES Allemand : Ihr und Wir Plus 4 Moussa Anouma et autres HUEBER 5000"
+    },
+    {
+      "source_doc": "esgf",
+      "raw_ocr": "(une langue au choix pour les Nueva Didactica Del Español V Habissou Bidoung et Félix S. HABIBI 6000"
+    },
+    {
+      "source_doc": "esgf",
+      "raw_ocr": "élèves des séries littéraires) Piacere ! Niveau 4/B1 (Italien) Alexandra R. Martinez BELIN 6000"
+    },
+    {
+      "source_doc": "esgf",
+      "raw_ocr": "Emergeons en Philosophie. Tles Eboni, Nguefack et Ambomo MONDOUX 7800"
+    },
+    {
+      "source_doc": "esgf",
+      "raw_ocr": "littéraires"
+    },
+    {
+      "source_doc": "esgf",
+      "raw_ocr": "PHILOSOPHIE Majors en Philosophie. Tles SES Foumane, Ombede Anaba et ASVA 5000"
+    },
+    {
+      "source_doc": "esgf",
+      "raw_ocr": "(Manuels) Wassea Nya"
+    },
+    {
+      "source_doc": "esgf",
+      "raw_ocr": "Emergeons en Philosophie. Tles Nguekack, Ebonl et Ambomo MONDOUX 5000"
+    },
+    {
+      "source_doc": "esgf",
+      "raw_ocr": "Scientifiques"
+    },
+    {
+      "source_doc": "esgf",
+      "raw_ocr": "De la médiocrité à l'excellence Ebénézer Njoh Mouelle CLE 3000"
+    },
+    {
+      "source_doc": "esgf",
+      "raw_ocr": "PHILOSOPHIE Essai sur la problématique Marcien Towa CLE 1800"
+    },
+    {
+      "source_doc": "esgf",
+      "raw_ocr": "(essais) philosophique en Afrique"
+    },
+    {
+      "source_doc": "esgf",
+      "raw_ocr": "Tles MATHEMATIQUES Majors en Mathématiques LCR Elandi R., Fouda S. Nkoule | ASVA 3900"
+    },
+    {
+      "source_doc": "esgf",
+      "raw_ocr": "A et SES"
+    },
+    {
+      "source_doc": "esgf",
+      "raw_ocr": "Pau a Noudede"
+    },
+    {
+      "source_doc": "esgf",
+      "raw_ocr": "INFORMATIQUE"
+    },
+    {
+      "source_doc": "esgf",
+      "raw_ocr": "_ nf CE LS:"
+    },
+    {
+      "source_doc": "esgf",
+      "raw_ocr": "A la conquête de l'informatiqé es Q rt Los omnougui et R. LUSTRAL 3500"
+    },
+    {
+      "source_doc": "esgf",
+      "raw_ocr": "La niveau 7 SET & credues| , /"
+    },
+    {
+      "source_doc": "esgf",
+      "raw_ocr": "| Fr HER] e 7"
+    },
+    {
+      "source_doc": "esgf",
+      "raw_ocr": "Da jL y x à vo"
+    },
+    {
+      "source_doc": "esgf",
+      "raw_ocr": "===== esgf_page-7.png ====="
+    },
+    {
+      "source_doc": "secgen",
+      "raw_ocr": "===== secgen_page-1.png ====="
+    },
+    {
+      "source_doc": "secgen",
+      "raw_ocr": "Paix-Travail-Païirie Lu"
+    },
+    {
+      "source_doc": "secgen",
+      "raw_ocr": "LEE ET EE ES"
+    },
+    {
+      "source_doc": "secgen",
+      "raw_ocr": "ÉPRCTS TT"
+    },
+    {
+      "source_doc": "secgen",
+      "raw_ocr": "REPUBLIC ©F CAMEROON"
+    },
+    {
+      "source_doc": "secgen",
+      "raw_ocr": "Peace-Work-Fatherland"
+    },
+    {
+      "source_doc": "secgen",
+      "raw_ocr": "RARE HOME K"
+    },
+    {
+      "source_doc": "secgen",
+      "raw_ocr": "MINISTRY OF SECONDARY EDUCATION"
+    },
+    {
+      "source_doc": "secgen",
+      "raw_ocr": "RAR SORTE"
+    },
+    {
+      "source_doc": "secgen",
+      "raw_ocr": "LISTE OFFICIELLE DES MANUELS SCOLAIRES"
+    },
+    {
+      "source_doc": "secgen",
+      "raw_ocr": "= pit de : Année 2022/2023"
+    },
+    {
+      "source_doc": "secgen",
+      "raw_ocr": "ENSEIGNEMENT SECONDAIRE GENERAL éirssaus ET SECOND Percus)"
+    },
+    {
+      "source_doc": "secgen",
+      "raw_ocr": "C'ŒSSES | MERR CMS Ce AUTEUR(S) ee EDITEURS | PRIX |"
+    },
+    {
+      "source_doc": "secgen",
+      "raw_ocr": "| LANGUE FRANCAISE | L'Excellence en Français 6° Joseph Nanfah et autres NMI | 3500"
+    },
+    {
+      "source_doc": "secgen",
+      "raw_ocr": "LITTERATURE | Les Chants de la Forêt Lucien Anya Noa JAFREDIT | 1500"
+    },
+    {
+      "source_doc": "secgen",
+      "raw_ocr": "| | Les Bimanes | E Séverin Cécil Abega EDICEF |_2000"
+    },
+    {
+      "source_doc": "secgen",
+      "raw_ocr": "| | ANGLAIS interactions in English Michael Nama . | CAMBRIDGE | 3400"
+    },
+    {
+      "source_doc": "secgen",
+      "raw_ocr": "F | LATIN | Latina Lingura Gème/5ène Atangana et Muhangi D. and L. 4500 |"
+    },
+    {
+      "source_doc": "secgen",
+      "raw_ocr": "HISTOIRE Histoire 6è\"e/5ème | Jean-Paul Mbenda AFREDIT 4000"
+    },
+    {
+      "source_doc": "secgen",
+      "raw_ocr": "Be EDUCATION ALA CITOYENNETÉ | Education a la citoyenneté 6/5\" | Alphonse Zozime 1. ef autres MONDOUX | 2800"
+    },
+    {
+      "source_doc": "secgen",
+      "raw_ocr": "LANGUES ET CULTURES NAT. 7"
+    },
+    {
+      "source_doc": "secgen",
+      "raw_ocr": "ART. Ce | | Connaissance et pratique de la 7 | Floundou Tsimi et autres EL | Nouveaux | 3700 |"
+    },
+    {
+      "source_doc": "secgen",
+      "raw_ocr": "| | musique Es\" re | | Casiques"
+    },
+    {
+      "source_doc": "secgen",
+      "raw_ocr": "FMATHEMATIQUES | | Collection Périmètre |Vebgaetautres [NATHAN | 4000 |"
+    },
+    {
+      "source_doc": "secgen",
+      "raw_ocr": "===== secgen_page-2.png ====="
+    },
+    {
+      "source_doc": "secgen",
+      "raw_ocr": "SCIENCES L'Excéllence en Sciences Charles Ebang Ehole et autres NMI 4200 |"
+    },
+    {
+      "source_doc": "secgen",
+      "raw_ocr": "INFORMATIQUE Les Conquérants en Informatique Modeste Nkuitchet MASSEU 3000 |"
+    },
+    {
+      "source_doc": "secgen",
+      "raw_ocr": "CLASSES MATIÈRES TITRES AUTEUR(S) ÉDITEURS PRIX |"
+    },
+    {
+      "source_doc": "secgen",
+      "raw_ocr": "LANGUE FRANCAISE L'Excellence en Français sème Joseph Nanfah et autres NMI 3500"
+    },
+    {
+      "source_doc": "secgen",
+      "raw_ocr": "| LITTERATURE L'Arbre fétiche Jean Pliya CLE 2000"
+    },
+    {
+      "source_doc": "secgen",
+      "raw_ocr": "La belle histoire de Leuk-le-lièvre L.C. Senghor et À. Sadiji EDICEF/NEA 2000"
+    },
+    {
+      "source_doc": "secgen",
+      "raw_ocr": "ANGLAIS Interactions in English Michael Nama CAMBRIDGE 3400"
+    },
+    {
+      "source_doc": "secgen",
+      "raw_ocr": "HISTOIRE Histoire 6ènt/5ème Jean-Paul Mbenda AFREDIT 4000"
+    },
+    {
+      "source_doc": "secgen",
+      "raw_ocr": "EDUCATION A LA CITOYENNETE | Education à la citoyenneté 6°\"°/5ème Alphonse Zozime T. et autres | MONDOUX 2800"
+    },
+    {
+      "source_doc": "secgen",
+      "raw_ocr": "LANGUES ET CULTURES NAT, &| orme"
+    },
+    {
+      "source_doc": "secgen",
+      "raw_ocr": "ART Connaissance et pratique de la Eloundou Tsimi et autres Nouveaux 3700"
+    },
+    {
+      "source_doc": "secgen",
+      "raw_ocr": "… musique 6°n5/5ème | Classiques"
+    },
+    {
+      "source_doc": "secgen",
+      "raw_ocr": "MATHEMATIQUES Coltection Cargo Walter Paul Komo et autres | Hachette 4500"
+    },
+    {
+      "source_doc": "secgen",
+      "raw_ocr": "SCIENCES L'Excellence en Sciences Charles Ebang et autres NME a600"
+    },
+    {
+      "source_doc": "secgen",
+      "raw_ocr": "INFORMATIQUE Les Conquérants en Informatique Modeste Nkuitchet | MASSEU 3500 |"
+    },
+    {
+      "source_doc": "secgen",
+      "raw_ocr": "CLASSE _ MATIERE ri TITRE AUTEUR(S) EDITEUR | PRIX |"
+    },
+    {
+      "source_doc": "secgen",
+      "raw_ocr": "LANGUE FRANÇAISE L’Excellence en Français 4°\" de Joseph NANFAH et autres NM 4000"
+    },
+    {
+      "source_doc": "secgen",
+      "raw_ocr": "LITTERATURE 7 | Trois prétendants, un mari Guillaume Oyono Mbia | CLE | 2500"
+    },
+    {
+      "source_doc": "secgen",
+      "raw_ocr": "E | Père inconnu | Pabe Mongo . | EDICEF/NEA 2000 |"
+    },
+    {
+      "source_doc": "secgen",
+      "raw_ocr": "| | ANGLAIS - | Interactions in English | Michael-Nama CAMBRIDGE 3600 |"
+    },
+    {
+      "source_doc": "secgen",
+      "raw_ocr": "LATIN | Latina Lingua 4è /3è J.C. Atangana et Muhangi D&L 5000"
+    },
+    {
+      "source_doc": "secgen",
+      "raw_ocr": "are h aime et 3976 année ENS Technique"
+    },
+    {
+      "source_doc": "secgen",
+      "raw_ocr": "| | ge 4ère années ENS. Technique |"
+    },
+    {
+      "source_doc": "secgen",
+      "raw_ocr": "D —— ——_—_———————û —— a — ———— —— . nr ET — he —_— — a —— — a ———— — —Ù— —"
+    },
+    {
+      "source_doc": "secgen",
+      "raw_ocr": "| EDUCATION À LA CITOYENNETE | Education à la citovenneté 4°/3 Koura Bah et autres | MONODOUX 500"
+    },
+    {
+      "source_doc": "secgen",
+      "raw_ocr": "| | gi gi années ENS. Technique | |"
+    },
+    {
+      "source_doc": "secgen",
+      "raw_ocr": "Page d'sur 7"
+    },
+    {
+      "source_doc": "secgen",
+      "raw_ocr": "===== secgen_page-3.png ====="
+    },
+    {
+      "source_doc": "secgen",
+      "raw_ocr": "THR und WIR Plus 1 (Allemand) | Moussa Anouma et autres HUEBER 4950 |"
+    },
+    {
+      "source_doc": "secgen",
+      "raw_ocr": "LANGUES ETRANGERES Nueva Didactica del Español 1 Habissou Bidoung et autres HABIB! 4900 |"
+    },
+    {
+      "source_doc": "secgen",
+      "raw_ocr": "{une langue au choix) Didactica del’italtano Mathias H. Bikitik L'Harmattan 3000"
+    },
+    {
+      "source_doc": "secgen",
+      "raw_ocr": "ARTS, LANGUES ET CULTURES NAT. Pacs de manuel éénioriné Au progrsr"
+    },
+    {
+      "source_doc": "secgen",
+      "raw_ocr": "MATHEMATIQUES Mathématiques Sans Complexe Komo et autres Belles Lettres 4000"
+    },
+    {
+      "source_doc": "secgen",
+      "raw_ocr": "SVT L'Excellence en SVTEHB Ebang Ehole et autres NMI 4000"
+    },
+    {
+      "source_doc": "secgen",
+      "raw_ocr": "PHYSIQUE, CHIMIE, TECHNOLOGIE | Physique, Chimie, Technologie S. Tchana TINCYD 4750 |"
+    },
+    {
+      "source_doc": "secgen",
+      "raw_ocr": "INFORMATIQUE Emergeons en Informatique 4e /3ème Horent Nguegui MONDOUX 3300 |"
+    },
+    {
+      "source_doc": "secgen",
+      "raw_ocr": "CLASSES | MATIERES TITRES FE AUTEUR(S) EDITEURS PRIX"
+    },
+    {
+      "source_doc": "secgen",
+      "raw_ocr": "LANGUE FRANÇAISE L’Excelience en Français 3?\" Joseph Nanfah et autres NMI 4000"
+    },
+    {
+      "source_doc": "secgen",
+      "raw_ocr": "Petit Jo, enfant des rues Evelyne Mpoudi Ngolle EDICEF 3000"
+    },
+    {
+      "source_doc": "secgen",
+      "raw_ocr": "LITTERATURE Andromaque Racine MASSEU 2000"
+    },
+    {
+      "source_doc": "secgen",
+      "raw_ocr": "| Petites gouttes de chant pour créer René Philombe CLE 2200 |"
+    },
+    {
+      "source_doc": "secgen",
+      "raw_ocr": "l'homme"
+    },
+    {
+      "source_doc": "secgen",
+      "raw_ocr": "ANGLAIS Interactions in English Michael Nama CAMBRIDGCE | 3600"
+    },
+    {
+      "source_doc": "secgen",
+      "raw_ocr": "EDUCATION A LA CITOYENNETE | Education à la citoyenneté 4°/3° Kouna Bah et autres MONDOUX 3500"
+    },
+    {
+      "source_doc": "secgen",
+      "raw_ocr": "3e Er nnées ENS. Technique | |"
+    },
+    {
+      "source_doc": "secgen",
+      "raw_ocr": "En | IHR und WIR Plus 2 {Allemand} ET Anouma et autres HUEBER 4950"
+    },
+    {
+      "source_doc": "secgen",
+      "raw_ocr": "LANGUES ETRANGERES Nueva Didactica Del Español 1l |'Habissou Bidoung et autres | HABIBI 4900"
+    },
+    {
+      "source_doc": "secgen",
+      "raw_ocr": "{une langue au choix) Didactica Del’Italiano Mathias H. Bikitik | L'Harmattan [3500"
+    },
+    {
+      "source_doc": "secgen",
+      "raw_ocr": "ARTS, LANGUES ET CULTURES NAT. | rous"
+    },
+    {
+      "source_doc": "secgen",
+      "raw_ocr": "MATHE THEMATIQUES 7 | Collection Périmètre [ve Vebga et à et autres RES | NATH, HAN | 4000 |"
+    },
+    {
+      "source_doc": "secgen",
+      "raw_ocr": "| [SCIENCES DE LA VIE ET DE LA TERRE | L'Excellence en SVTEEHB |EbangEholeetautres | NMI — 4000 |"
+    },
+    {
+      "source_doc": "secgen",
+      "raw_ocr": "LL PHYSIQUE, CHIMIE, TECHNOLOGIE | Physique, Chimie, Technologie 5. Tchana Ds : RU | 4950"
+    },
+    {
+      "source_doc": "secgen",
+      "raw_ocr": "===== secgen_page-4.png ====="
+    },
+    {
+      "source_doc": "secgen",
+      "raw_ocr": "INFORMATIQUE Emergeons en informatique 4è®e/3ème Florent Nguegul MONDOUX 3300"
+    },
+    {
+      "source_doc": "secgen",
+      "raw_ocr": "CLASSE MATIERE TITRE AUTEUR(S) EDITEUR PRIX"
+    },
+    {
+      "source_doc": "secgen",
+      "raw_ocr": "PHILOSOPHIE L'Excellence en philosophie Tiako Youadjeu, Miyoupo Sam. NMI 4000"
+    },
+    {
+      "source_doc": "secgen",
+      "raw_ocr": "LANGUE FRANCAISE Langue et Méthode au 2% cycle Lessorno Edere et autres AFRIC'EDUC 5000"
+    },
+    {
+      "source_doc": "secgen",
+      "raw_ocr": "Les Tribus de Capitoline | P.C. Ombete Bela CLE 3000 |"
+    },
+    {
+      "source_doc": "secgen",
+      "raw_ocr": "LITTERATURE Nouvelle anthologie africaine Jacques Chevrier Hatier 3000"
+    },
+    {
+      "source_doc": "secgen",
+      "raw_ocr": "Le Misanthrope Molière MASSEL 2000"
+    },
+    {
+      "source_doc": "secgen",
+      "raw_ocr": "ANGLAIS interactions in English Dorothy Forbin et autres CAMBRIDGE 5000"
+    },
+    {
+      "source_doc": "secgen",
+      "raw_ocr": "HISTOIRE Pas de Manuel conforme au nôouvéäu programme"
+    },
+    {
+      "source_doc": "secgen",
+      "raw_ocr": "pndes + ë à"
+    },
+    {
+      "source_doc": "secgen",
+      "raw_ocr": "GEOGRAPHIE as de manuel conforme än VAL DPOETANTIUITH"
+    },
+    {
+      "source_doc": "secgen",
+      "raw_ocr": "matières ÉDUCATION A LA CITOYENNETE Emergeons en Education à la Kouna Bah Jean Didier et autres T MONDOUX 3000 |"
+    },
+    {
+      "source_doc": "secgen",
+      "raw_ocr": "communes citoyenneté do"
+    },
+    {
+      "source_doc": "secgen",
+      "raw_ocr": "LANGUES ETRANGERES [HR und WIR Plus 3 {Allemand) Moussa Anouma et autres HUEBER 6000"
+    },
+    {
+      "source_doc": "secgen",
+      "raw_ocr": "{une langue au choix pour les Nueva Didactica del Español ill Habissou Bidoung et autres HABIBI 4900"
+    },
+    {
+      "source_doc": "secgen",
+      "raw_ocr": "élèves des séries littéraires) Mtatien Pas de manuel conforme au nouveau programme"
+    },
+    {
+      "source_doc": "secgen",
+      "raw_ocr": "ARTS, LANGUES ET CULTURES NAT, 25 de manuel conforme au nouvesu programme"
+    },
+    {
+      "source_doc": "secgen",
+      "raw_ocr": "[224 MATHEMATIQUES 7 | l'Excellence en Mathématiques ©] v. Tegninko Vaientin et autres [NM | 4500 |"
+    },
+    {
+      "source_doc": "secgen",
+      "raw_ocr": "| A etSES | SCIENCES 7 l'Sciences 7 |Fogha, Pouofo et autres GE 3500"
+    },
+    {
+      "source_doc": "secgen",
+      "raw_ocr": "INFORMATIQUE un __| L'Excellence en informatique Badane Djonwajar etal. NMI 3100:"
+    },
+    {
+      "source_doc": "secgen",
+      "raw_ocr": "| MATHEMATIQU ES L'Excelfence en Mathématiques Fegninko V., Sienlinou D... NM 5500"
+    },
+    {
+      "source_doc": "secgen",
+      "raw_ocr": "2nde SNTEEHB SVTEEHB Fogha, Pouofo et autres CLE 5000"
+    },
+    {
+      "source_doc": "secgen",
+      "raw_ocr": "CetE PHYSIQUE, CHIMIE L'Excellence en Physique-Chimie Ango Yves P., Tagni Jérémie NMII 6000"
+    },
+    {
+      "source_doc": "secgen",
+      "raw_ocr": "| INFORMATIQUE L'Excellence en Informatique Badane Djonwajar et al, SE NMI Co | 5 3100"
+    },
+    {
+      "source_doc": "secgen",
+      "raw_ocr": "2% AC | ARTS CINEMATOGRAPHIQUES Initiation aux Arts cinématographiques | F. N, Bikoï, Basseck Ba Kobhlo Terre Africaine | | 5000"
+    },
+    {
+      "source_doc": "secgen",
+      "raw_ocr": "| CLASSES | MATIÈRES CCC RE TC TE EDITEURS | PRIX |"
+    },
+    {
+      "source_doc": "secgen",
+      "raw_ocr": "LANGUE E FRANCAISE EL | Langue et et Méthode au 2 cycle | “Lessomo Ede ne etautres | 'AFRIC EDUC E 5000 |"
+    },
+    {
+      "source_doc": "secgen",
+      "raw_ocr": "| | Air Bo nheur des Dames | Emile Zola | La Mangr ve | 2900"
+    },
+    {
+      "source_doc": "secgen",
+      "raw_ocr": "Page $ sur 7"
+    },
+    {
+      "source_doc": "secgen",
+      "raw_ocr": "===== secgen_page-5.png ====="
+    },
+    {
+      "source_doc": "secgen",
+      "raw_ocr": "===== secgen_page-6.png ====="
+    }
+  ]
+}

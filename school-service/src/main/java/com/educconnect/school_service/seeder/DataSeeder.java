@@ -61,7 +61,7 @@ public class DataSeeder implements ApplicationRunner {
         final String ADMIN_EMAIL = "admin@educconnect.cm";
         final String ADMIN_PASS  = "Admin@2025!";
 
-        if (userRepo.findByEmail(ADMIN_EMAIL) == null) {
+        if (userRepo.findByEmailIgnoreCase(ADMIN_EMAIL) == null) {
             com.educconnect.school_service.entities.User admin =
                 new com.educconnect.school_service.entities.User();
             admin.setNom("Administrateur EducConnect");

@@ -1,0 +1,21 @@
+# Secrets — NEVER commit
+.env
+*.env
+**/.env
+
+# Python venvs / OCR temp
+official-supplies/.venv/
+official-supplies/**/*.png
+official-supplies/__pycache__/
+
+# Maven / build
+**/target/
+**/.mvn/
+.mvn/
+**/*.class
+
+# OS / editor
+.DS_Store
+*.swp
+.idea/
+.vscode/

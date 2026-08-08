@@ -7,7 +7,6 @@ import org.springframework.stereotype.Repository;
 @Repository
 public interface UserRepository extends JpaRepository<User, Long> {
 
-    // Cette méthode permet de trouver un utilisateur par son adresse email
-    // Spring Data JPA générera automatiquement la requête SQL correspondante
-    User findByEmail(String email);
+    // SECU-4 : recherche insensible à la casse pour éviter les doublons par casse (Foo@x / foo@x)
+    User findByEmailIgnoreCase(String email);
 }

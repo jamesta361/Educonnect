@@ -63,6 +63,9 @@ services:
       - db-postgis
 
   # 5. Backend Spring Boot (school-service)
+  # SECU-5 : aucun secret en clair ici. Ils sont injectés via `environment:` depuis
+  # le shell hôte (export JWT_SECRET=... avant `docker compose up`) ou un fichier .env
+  # NON versionné (voir .env.example). Les valeurs par défaut ci-dessous sont des placeholders.
   school-service:
     build:
       context: ../../school-service
@@ -73,12 +76,22 @@ services:
       SPRING_DATASOURCE_URL: jdbc:postgresql://db-school:5432/school_db
       SPRING_DATASOURCE_USERNAME: admin
       SPRING_DATASOURCE_PASSWORD: password123
-      JWT_SECRET: EducConnect2025SecretKeyForJWTHS256AlgorithmMustBe32CharsMin!
+      JWT_SECRET: ${JWT_SECRET}
       JWT_EXPIRATION: "86400000"
-      SPRING_MAIL_HOST: smtp.gmail.com
+      SPRING_MAIL_HOST: ${MAIL_HOST:-smtp.gmail.com}
       SPRING_MAIL_PORT: "587"
-      SPRING_MAIL_USERNAME: nathanaelnomo16@gmail.com
-      SPRING_MAIL_PASSWORD: opcw lnjz ykjx skoo
+      SPRING_MAIL_USERNAME: ${MAIL_USERNAME}
+      SPRING_MAIL_PASSWORD: ${MAIL_PASSWORD}
+      ORANGE_SANDBOX: ${ORANGE_SANDBOX:-true}
+      ORANGE_API_KEY: ${ORANGE_API_KEY:-}
+      ORANGE_MERCHANT_KEY: ${ORANGE_MERCHANT_KEY:-}
+      ORANGE_MERCHANT_ID: ${ORANGE_MERCHANT_ID:-}
+      MTN_SANDBOX: ${MTN_SANDBOX:-true}
+      MTN_PRIMARY_KEY: ${MTN_PRIMARY_KEY:-}
+      MTN_API_KEY: ${MTN_API_KEY:-}
+      MTN_SUBSCRIPTION_KEY: ${MTN_SUBSCRIPTION_KEY:-}
+      MTN_PARTY_ID: ${MTN_PARTY_ID:-}
+      SPRING_PROFILES_ACTIVE: ${SPRING_PROFILES_ACTIVE:-prod}
     ports:
       - "8081:8081"
     depends_on:
