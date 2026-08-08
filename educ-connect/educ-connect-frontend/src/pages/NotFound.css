@@ -1,0 +1,30 @@
+.nf-page {
+  min-height: 100vh; background: var(--bg);
+  display: flex; align-items: center; justify-content: center; padding: 2rem;
+}
+.nf-card {
+  background: #fff; border-radius: 20px; padding: 3.5rem 2.5rem;
+  box-shadow: var(--shadow-lg); border: 1px solid var(--border);
+  text-align: center; max-width: 440px; width: 100%;
+  display: flex; flex-direction: column; align-items: center; gap: 1rem;
+}
+.nf-code {
+  font-size: 5rem; font-weight: 900; line-height: 1;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+}
+.nf-title { font-size: 1.5rem; font-weight: 800; margin: 0; color: var(--text); }
+.nf-sub   { font-size: 0.92rem; color: var(--text-2); line-height: 1.7; max-width: 320px; }
+.nf-actions { display: flex; flex-direction: column; gap: 0.65rem; width: 100%; margin-top: 0.5rem; }
+.nf-btn-primary {
+  background: var(--primary); color: #fff; border: none;
+  padding: 0.85rem; border-radius: 10px; font-size: 0.95rem;
+  font-weight: 700; cursor: pointer; font-family: inherit; transition: all .15s;
+}
+.nf-btn-primary:hover { background: #4338ca; transform: translateY(-1px); }
+.nf-btn-ghost {
+  background: none; border: 1.5px solid var(--border); color: var(--text-2);
+  padding: 0.75rem; border-radius: 10px; font-size: 0.9rem;
+  font-weight: 600; cursor: pointer; font-family: inherit; transition: all .15s;
+}
+.nf-btn-ghost:hover { border-color: var(--primary); color: var(--primary); }
