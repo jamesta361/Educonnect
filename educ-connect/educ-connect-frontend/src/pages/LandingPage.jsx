@@ -55,6 +55,7 @@ const LandingPage = () => {
           <span className="lp-brand-text"><span>Educ</span><span className="lp-brand-connect">Connect</span></span>
         </div>
         <div className="lp-nav-actions">
+          <button className="lp-btn-ghost" onClick={() => navigate('/sponsors')}>Partenaires</button>
           <button className="lp-btn-ghost" onClick={() => navigate('/login')}>Se connecter</button>
           <button className="lp-btn-primary" onClick={() => navigate('/register')}>Créer un compte</button>
         </div>
@@ -216,7 +217,7 @@ const LandingPage = () => {
             <span className="lp-footer-name"><span>Educ</span><span className="lp-brand-connect">Connect</span></span>
           </div>
           <p className="lp-footer-tagline">Le portail scolaire numérique du Cameroun</p>
-          <p className="lp-footer-copy">© {new Date().getFullYear()} EducConnect. Tous droits réservés.</p>
+          <p className="lp-footer-copy">© {new Date().getFullYear()} EducConnect. Tous droits réservés. · <span style={{ cursor: 'pointer', color: '#2563eb' }} onClick={() => navigate('/sponsors')}>Devenir partenaire</span></p>
         </div>
       </footer>
     </div>
